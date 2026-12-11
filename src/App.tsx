@@ -1,37 +1,27 @@
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion';
 import {
-  Activity,
   ArrowDown,
   ArrowUp,
   Check,
   ChevronRight,
   ExternalLink,
   GalleryHorizontalEnd,
-  Layers,
   Mail,
-  Music,
   Pause,
   Play,
   Send,
-  Sparkles,
   UserRound,
-  Volume2,
-  X,
 } from 'lucide-react';
-import { FaDiscord, FaInstagram, FaXTwitter } from 'react-icons/fa6';
-import { type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
-import { ErrorBoundary } from '@/components/ErrorBoundary';
-import { ModalPortal } from '@/components/ModalPortal';
+import { FaDiscord, FaInstagram, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
+import { type FormEvent, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { SafeImage } from '@/components/SafeImage';
 import { VideoLightbox } from '@/components/VideoLightbox';
 import { VideoPlayer } from '@/components/VideoPlayer';
 import { PhotographyGallery, PhotoCollageCard, ViewAllPhotosCard } from '@/components/PhotographyGallery';
 import { collagePhotos, individualPhotos, photography, type PhotoAsset } from '@/data/photos';
-import { content, type ExperienceItem, type Project, type ProjectCategory, type Screen, type Skill } from '@/data/content';
+import { content, type ExperienceItem, type Project, type ProjectCategory, type Screen, type Skill, type SocialPlatform } from '@/data/content';
 
 type FilterValue = 'all' | ProjectCategory;
-import { useSettings, type Settings } from '@/context/SettingsContext';
-import { pauseMusic, playSound, setMusicVolume, setSoundEnabled, startMusic, stopMusic, unlockAudio } from '@/lib/audio';
 
 type LightboxItem = Project | PhotoAsset;
 
@@ -42,76 +32,38 @@ const pageTransition = {
   transition: { duration: 0.4, ease: 'easeOut' as const },
 };
 
+const menuTargets: Screen[] = ['profile', 'project', 'contact'];
+
 function App() {
   const [screen, setScreen] = useState<Screen>('intro');
   const [menuIndex, setMenuIndex] = useState(0);
-  const [optionsOpen, setOptionsOpen] = useState(false);
-  const { settings, update: updateSetting, reset: resetSettings } = useSettings();
   const [selectedProject, setSelectedProject] = useState<LightboxItem | null>(null);
   const [lightboxItems, setLightboxItems] = useState<LightboxItem[]>(content.projects);
   const prefersReducedMotion = useReducedMotion();
-  const motionEnabled = settings.animations && !prefersReducedMotion;
 
   useEffect(() => {
     document.title = content.seo.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', content.seo.description);
   }, []);
 
-  useEffect(() => {
-    setSoundEnabled(settings.sound);
-    if (!settings.sound) return;
-    const unlock = () => unlockAudio();
-    window.addEventListener('pointerdown', unlock, { once: true, passive: true });
-    window.addEventListener('keydown', unlock, { once: true });
-    return () => {
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
-    };
-  }, [settings.sound]);
-
-  useEffect(() => {
-    if (settings.music) startMusic(settings.musicVolume);
-    else stopMusic();
-  }, [settings.music, settings.musicVolume]);
-
-  useEffect(() => {
-    if (!settings.music) return;
-    const handleVisibility = () => {
-      if (document.visibilityState === 'hidden') pauseMusic();
-      else startMusic(settings.musicVolume);
-    };
-    document.addEventListener('visibilitychange', handleVisibility);
-    return () => document.removeEventListener('visibilitychange', handleVisibility);
-  }, [settings.music, settings.musicVolume]);
-
-  const playClick = useCallback(() => {
-    playSound('select');
-  }, []);
-
   const handleMenuAction = useCallback((index: number) => {
-    playClick();
-    if (index === 0) setScreen('profile');
-    if (index === 1) setOptionsOpen(true);
-    if (index === 2) setScreen('contact');
-  }, [playClick]);
+    setScreen(menuTargets[index] ?? 'profile');
+    window.scrollTo({ top: 0 });
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setSelectedProject(null);
-        setOptionsOpen(false);
-      }
-      if (screen !== 'intro' || optionsOpen) return;
+      if (event.key === 'Escape') setSelectedProject(null);
+      if (screen !== 'intro') return;
       if (event.key === 'ArrowDown') setMenuIndex((index) => (index + 1) % content.intro.menu.length);
       if (event.key === 'ArrowUp') setMenuIndex((index) => (index - 1 + content.intro.menu.length) % content.intro.menu.length);
       if (event.key === 'Enter') handleMenuAction(menuIndex);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [menuIndex, optionsOpen, screen, handleMenuAction]);
+  }, [menuIndex, screen, handleMenuAction]);
 
   const navigate = (nextScreen: Screen) => {
-    playSound('select');
     setScreen(nextScreen);
     setSelectedProject(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -127,15 +79,13 @@ function App() {
   };
 
   return (
-    <MotionConfig reducedMotion={settings.animations ? 'never' : 'always'}>
+    <MotionConfig reducedMotion="user">
     <div className="app-shell" onPointerMove={handleGlassPointerMove}>
-      {settings.particles && <div className="particle-field" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /></div>}
+      <div className="particle-field" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /></div>
       <div className="noise" aria-hidden="true" />
-      {settings.particles && <>
-        <div className="ambient-glow ambient-glow-one" aria-hidden="true" />
-        <div className="ambient-glow ambient-glow-two" aria-hidden="true" />
-        <div className="ambient-glow ambient-glow-three" aria-hidden="true" />
-      </>}
+      <div className="ambient-glow ambient-glow-one" aria-hidden="true" />
+      <div className="ambient-glow ambient-glow-two" aria-hidden="true" />
+      <div className="ambient-glow ambient-glow-three" aria-hidden="true" />
       <header className="topbar">
         <button type="button" className="monogram" aria-label="Return to intro" onClick={() => navigate('intro')}>
           {content.identity.initials}<span className="monogram-dot">.</span>
@@ -157,15 +107,14 @@ function App() {
 
       <main className="screen-stage">
         <AnimatePresence mode="wait">
-          {screen === 'intro' && <IntroScreen key="intro" menuIndex={menuIndex} onMenuChange={setMenuIndex} onMenuAction={handleMenuAction} prefersReducedMotion={!motionEnabled} />}
-          {screen === 'profile' && <ProfileScreen key="profile" prefersReducedMotion={!motionEnabled} />}
-          {screen === 'project' && <ProjectScreen key="project" onSelect={(item, items) => { playSound('open'); setSelectedProject(item); setLightboxItems(items); }} prefersReducedMotion={!motionEnabled} autoplayEnabled={settings.showreelAutoplay} />}
+          {screen === 'intro' && <IntroScreen key="intro" menuIndex={menuIndex} onMenuChange={setMenuIndex} onMenuAction={handleMenuAction} prefersReducedMotion={Boolean(prefersReducedMotion)} />}
+          {screen === 'profile' && <ProfileScreen key="profile" prefersReducedMotion={Boolean(prefersReducedMotion)} />}
+          {screen === 'project' && <ProjectScreen key="project" onSelect={(item, items) => { setSelectedProject(item); setLightboxItems(items); }} prefersReducedMotion={Boolean(prefersReducedMotion)} />}
           {screen === 'contact' && <ContactScreen key="contact" />}
         </AnimatePresence>
       </main>
 
-      <ErrorBoundary>{optionsOpen && <OptionsModal onClose={() => setOptionsOpen(false)} />}</ErrorBoundary>
-      <VideoLightbox item={selectedProject} items={lightboxItems} onClose={() => { playSound('close'); setSelectedProject(null); }} onChange={setSelectedProject} />
+      <VideoLightbox item={selectedProject} items={lightboxItems} onClose={() => setSelectedProject(null)} onChange={setSelectedProject} />
     </div>
     </MotionConfig>
   );
@@ -209,7 +158,7 @@ function IntroScreen({ menuIndex, onMenuChange, onMenuAction, prefersReducedMoti
                 type="button"
                 role="menuitem"
                 className={`menu-item ${menuIndex === index ? 'selected' : ''}`}
-                onMouseEnter={() => { onMenuChange(index); playSound('tick'); }}
+                onMouseEnter={() => onMenuChange(index)}
                 onClick={() => onMenuAction(index)}
               >
                 <span className="menu-arrow">{menuIndex === index ? <ChevronRight size={15} /> : <span />}</span>{item}
@@ -280,9 +229,9 @@ function SkillChip({ skill }: { skill: Skill }) {
   );
 }
 
-function ProjectScreen({ onSelect, prefersReducedMotion, autoplayEnabled }: { onSelect: (item: LightboxItem, items: LightboxItem[]) => void; prefersReducedMotion: boolean; autoplayEnabled: boolean }) {
+function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: LightboxItem, items: LightboxItem[]) => void; prefersReducedMotion: boolean }) {
   const [filter, setFilter] = useState<FilterValue>('all');
-  const [showreelPlaying, setShowreelPlaying] = useState(autoplayEnabled);
+  const [showreelPlaying, setShowreelPlaying] = useState(true);
   const [visiblePhotoCount, setVisiblePhotoCount] = useState(12);
   const filteredProjects = useMemo(() => filter === 'all' ? content.projects : content.projects.filter((project) => project.category === filter), [filter]);
   const showreel = content.projects[0];
@@ -328,18 +277,8 @@ function ProjectCard({ project, index, onSelect }: { project: Project; index: nu
   );
 }
 
-function isPlaceholder(value: string) {
-  return !value.trim() || value.includes('[');
-}
-
 function ContactScreen() {
   const [sent, setSent] = useState(false);
-  const [copiedPlatform, setCopiedPlatform] = useState<string | null>(null);
-  const socialItems = [
-    { platform: 'instagram' as const, label: 'Instagram', ...content.social.instagram },
-    { platform: 'x' as const, label: 'X', ...content.social.x },
-    { platform: 'discord' as const, label: 'Discord', ...content.social.discord },
-  ];
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -353,17 +292,13 @@ function ContactScreen() {
   return (
     <motion.section className="page-screen contact-screen" {...pageTransition} aria-label="Contact">
       <div className="contact-layout">
-        <div className="contact-person"><div className="contact-heading-block"><p className="section-kicker">{content.contact.eyebrow}</p><h1 className="page-title">{content.contact.title}</h1></div><div className="contact-photo-wrap"><div className="contact-ring" /><SafeImage src={content.identity.contactPortrait} fallbackSrc={content.identity.contactPortraitFallback} alt={content.identity.portraitAlt} /></div><h2>{content.identity.name}</h2><p>{content.identity.contactSubtitle}</p><div className="social-list">{socialItems.map((social) => {
-          const hasHandle = !isPlaceholder(social.handle);
-          const hasUrl = !isPlaceholder(social.url) && /^https?:\/\//i.test(social.url.trim());
-          const canCopy = social.platform === 'discord' && hasHandle && social.url.trim() === '';
-          const showHandle = hasHandle && (hasUrl || canCopy);
-          const rowClass = `social-row glass ${!hasHandle || (!hasUrl && !canCopy) ? 'social-row-disabled' : ''}`;
-          const content = <><span className="social-mark"><SocialIcon platform={social.platform} /></span><span className="social-copy"><b>{social.label}</b>{showHandle && <small>{social.handle}</small>}{copiedPlatform === social.platform && <small className="copied-label">Copied!</small>}</span>{hasUrl && <ExternalLink size={16} className="social-arrow" />}</>;
-          if (hasUrl) return <a key={social.platform} href={social.url} target="_blank" rel="noreferrer" className={rowClass}>{content}</a>;
-          if (canCopy) return <button key={social.platform} type="button" className={rowClass} onClick={() => { if (!navigator.clipboard) return; void navigator.clipboard.writeText(social.handle).then(() => { setCopiedPlatform(social.platform); window.setTimeout(() => setCopiedPlatform(null), 2000); }); }}>{content}</button>;
-          return <div key={social.platform} className={rowClass} aria-disabled="true">{content}</div>;
-        })}</div></div>
+        <div className="contact-person"><div className="contact-heading-block"><p className="section-kicker">{content.contact.eyebrow}</p><h1 className="page-title">{content.contact.title}</h1></div><div className="contact-photo-wrap"><div className="contact-ring" /><SafeImage src={content.identity.contactPortrait} fallbackSrc={content.identity.contactPortraitFallback} alt={content.identity.portraitAlt} /></div><h2>{content.identity.name}</h2><p>{content.identity.contactSubtitle}</p><div className="social-list">{content.social.map((social) => (
+          <a key={social.platform} className="social-row glass" href={social.url} target="_blank" rel="noopener noreferrer">
+            <span className="social-mark"><SocialIcon platform={social.platform} /></span>
+            <span className="social-copy"><b>{social.name}</b><small>{social.handle}</small></span>
+            <ExternalLink size={16} className="social-arrow" />
+          </a>
+        ))}</div></div>
         <div className="contact-right"><div className="thank-you"><span>THANK</span><span>YOU</span><i className="thank-year">{content.intro.year}</i></div><p className="contact-note">{content.contact.message}</p><form className="contact-form" onSubmit={handleSubmit}><div className="form-row"><label><span>Name</span><input className="glass" required name="name" placeholder="Your name" /></label><label><span>Email</span><input className="glass" required type="email" name="email" placeholder="you@email.com" /></label></div><label><span>Message</span><textarea className="glass" required name="message" rows={2} placeholder="Tell me a little about the project..." /></label><button type="submit" className="submit-button">{sent ? 'Message ready' : 'Open email'} <Send size={15} /></button></form></div>
       </div>
       <div className="page-footer"><span>{content.footer.contactLabel}</span><span className="line" /><span>{content.contact.footerNote}</span></div>
@@ -371,90 +306,11 @@ function ContactScreen() {
   );
 }
 
-function SocialIcon({ platform }: { platform: 'instagram' | 'x' | 'discord' }) {
+function SocialIcon({ platform }: { platform: SocialPlatform }) {
   if (platform === 'instagram') return <FaInstagram size={18} />;
   if (platform === 'x') return <FaXTwitter size={18} />;
+  if (platform === 'whatsapp') return <FaWhatsapp size={18} style={{ color: '#25D366' }} />;
   return <FaDiscord size={18} />;
-}
-
-interface OptionsModalProps {
-  onClose: () => void;
-}
-
-function OptionsModal({ onClose }: OptionsModalProps) {
-  const { settings, update, reset } = useSettings();
-  useEffect(() => {
-    playSound('open');
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      playSound('close');
-    };
-  }, [onClose]);
-  const handleListKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-    event.preventDefault();
-    const rows = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('[data-option-row]'));
-    const index = rows.indexOf(document.activeElement as HTMLElement);
-    const nextIndex = event.key === 'ArrowDown' ? (index + 1) % rows.length : (index - 1 + rows.length) % rows.length;
-    rows[nextIndex]?.focus();
-  };
-  const handleToggle = (key: keyof Settings, value: boolean) => {
-    playSound(value ? 'toggle-on' : 'toggle-off');
-    if ((key === 'sound' || key === 'music') && value && !unlockAudio()) {
-      update(key, false);
-      return;
-    }
-    update(key, value);
-    if (key === 'sound' && value) playSound('toggle-on');
-  };
-  const handleReset = () => {
-    if (settings.sound) playSound('select');
-    stopMusic();
-    reset();
-  };
-  return (
-    <ModalPortal onClose={onClose} labelledBy="options-heading">
-      <motion.div className="options-modal glass" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18 }} onClick={(event) => event.stopPropagation()} role="document" aria-label="Portfolio options">
-        <div className="modal-heading"><h2 id="options-heading">OPTIONS</h2><button type="button" className="icon-button glass modal-close" aria-label="Close options" onClick={onClose}><X size={18} /></button></div>
-        <div className="option-list" onKeyDown={handleListKeyDown}>
-          <OptionToggle label="Background particles" helper="Floating sparks and glow orbs" icon={<Sparkles size={20} />} active={settings.particles} onToggle={(value) => handleToggle('particles', value)} />
-          <OptionToggle label="Animations" helper="Page and tab transitions" icon={<Activity size={20} />} active={settings.animations} onToggle={(value) => handleToggle('animations', value)} />
-          <OptionToggle label="Glass effect" helper="Blur and frosted panels" icon={<Layers size={20} />} active={settings.glass} onToggle={(value) => handleToggle('glass', value)} />
-          <OptionToggle label="Sound effects" helper="Click and select sounds" icon={<Volume2 size={20} />} active={settings.sound} onToggle={(value) => handleToggle('sound', value)} />
-          <OptionToggle label="Background music" helper="Ambient background music" icon={<Music size={20} />} active={settings.music} onToggle={(value) => handleToggle('music', value)} />
-          {settings.music && (
-            <div className="option-row option-row-plain music-volume-row" data-option-row tabIndex={0}>
-              <label className="music-volume">
-                <span>Music volume</span>
-                <input type="range" min={0} max={100} value={settings.musicVolume} onChange={(event) => { setMusicVolume(Number(event.target.value)); update('musicVolume', Number(event.target.value)); }} />
-              </label>
-            </div>
-          )}
-          <OptionToggle label="Showreel autoplay" helper="Play the showreel automatically" icon={<Play size={20} />} active={settings.showreelAutoplay} onToggle={(value) => handleToggle('showreelAutoplay', value)} />
-          <div className="option-row option-row-plain text-size-row" data-option-row tabIndex={0}>
-            <span className="option-label">Text size</span>
-            <div className="option-segments">
-              {(['small', 'normal', 'large'] as const).map((size) => (
-                <button key={size} type="button" className={`option-segment ${settings.textSize === size ? 'active' : ''}`} onClick={() => { playSound('select'); update('textSize', size); }}>{size.toUpperCase()}</button>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="modal-actions">
-          <button type="button" className="chip glass modal-button reset-button" onClick={handleReset}>RESET</button>
-          <button type="button" className="chip glass modal-button done" onClick={onClose}>DONE</button>
-        </div>
-      </motion.div>
-    </ModalPortal>
-  );
-}
-
-function OptionToggle({ label, helper, icon, active, onToggle }: { label: string; helper: string; icon: ReactNode; active: boolean; onToggle: (value: boolean) => void }) {
-  return <button type="button" data-option-row className="option-row glass" onClick={() => onToggle(!active)} onKeyDown={(event) => { if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); onToggle(!active); } }}><span className="option-icon">{icon}</span><span className="option-copy"><span className="option-label">{label}</span><small className="option-helper">{helper}</small></span><span className={`toggle ${active ? 'active' : ''}`}><span /></span></button>;
 }
 
 export default App;

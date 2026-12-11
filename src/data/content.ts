@@ -47,7 +47,11 @@ export interface Project {
   duration?: string;
 }
 
+export type SocialPlatform = 'instagram' | 'x' | 'discord' | 'whatsapp';
+
 export interface SocialProfile {
+  platform: SocialPlatform;
+  name: string;
   handle: string;
   url: string;
 }
@@ -80,7 +84,7 @@ export const content = {
     year: '2025',
     label: 'CONTENT CREATOR',
     kicker: 'Independent visual archive',
-    menu: ['Start', 'Options', 'Exit'],
+    menu: ['Portfolio', 'Project', 'Contact'],
     note: 'Press ↑ ↓ to navigate · Enter to select',
     title: 'PORTFOLIO',
     archiveLabel: 'ARCHIVE 01—25',
@@ -112,7 +116,7 @@ export const content = {
   skills: [
     { name: 'CapCut', icon: '/images/logos/capcut.png', mark: 'CC', color: '#000000' },
     { name: 'VN', icon: '/images/logos/vn.png', mark: 'VN', color: '#00c8c8' },
-    { name: 'Filmora', icon: '/images/logos/filmora.png', mark: 'WF', color: '#111111' },
+    { name: 'Filmora', icon: '/images/icons/filmora-v2.png?v=2', mark: 'WF', color: '#111111' },
     { name: 'Canva', icon: '/images/logos/canva.png', mark: 'CA', color: '#00c4cc' },
     { name: 'Photoshop', icon: '/images/icons/photoshop.png', mark: 'Ps', color: '#001e36' },
     { name: 'Alight Motion', icon: '/images/logos/alight-motion.png', mark: 'AM', color: '#101010' },
@@ -133,7 +137,7 @@ export const content = {
     profileLabel: '01 — PROFILE',
     contactLabel: '03 — CONTACT PERSON',
   },
-  // To add a long video: 1) upload it to YouTube (unlisted) or Cloudinary, 2) paste the link in src, 3) set category: 'video' and orientation: 'landscape'.
+  // To add a video: 1) upload it to YouTube (unlisted) or Google Drive (anyone with the link), 2) paste the link in src, 3) set category: 'video'.
   projects: [
     {
       id: 'venzo-reels',
@@ -141,7 +145,7 @@ export const content = {
       category: 'reels',
       type: 'video',
       source: 'local',
-      src: '/videos/yanzoo-reels.mp4',
+      src: '/videos/venzo-reels.mp4',
       thumbnail: 'https://images.pexels.com/photos/7676480/pexels-photo-7676480.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
       alt: 'Creator filming vertical content on a phone in a neon studio',
       client: 'Venzo',
@@ -169,7 +173,7 @@ export const content = {
       category: 'reels',
       type: 'video',
       source: 'local',
-      src: '/videos/aalali-arya-reels.mp4',
+      src: '/videos/freelance-reels.mp4',
       thumbnail: 'https://images.pexels.com/photos/7676399/pexels-photo-7676399.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
       alt: 'Creator filming content in a trendy studio with neon lights',
       client: 'Freelance',
@@ -220,11 +224,12 @@ export const content = {
       description: 'Video editing and social-first news content for BN Samachar.',
     },
   ] satisfies Project[],
-  social: {
-    instagram: { handle: '@[INSTAGRAM_USERNAME]', url: 'https://www.instagram.com/[INSTAGRAM_USERNAME]/' },
-    x: { handle: '@[X_USERNAME]', url: 'https://x.com/[X_USERNAME]' },
-    discord: { handle: '[DISCORD_USERNAME]', url: 'https://discord.com/users/[DISCORD_USER_ID]' },
-  } satisfies Record<'instagram' | 'x' | 'discord', SocialProfile>,
+  social: [
+    { platform: 'instagram', name: 'Instagram', handle: '@rukute.111', url: 'https://www.instagram.com/rukute.111/' },
+    { platform: 'x', name: 'X', handle: '@vedansh574', url: 'https://x.com/vedansh574' },
+    { platform: 'discord', name: 'Discord', handle: 'Join my Discord server', url: 'https://discord.gg/wvVwnppK' },
+    { platform: 'whatsapp', name: 'WhatsApp', handle: 'Chat on WhatsApp', url: 'https://wa.me/message/BUTFJRRCJNF6N1' },
+  ] satisfies SocialProfile[],
   contact: {
     eyebrow: 'Open for collaborations',
     title: 'CONTACT ME',
