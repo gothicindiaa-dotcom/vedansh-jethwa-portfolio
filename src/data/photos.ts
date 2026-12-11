@@ -17,7 +17,7 @@ export interface PhotoAsset {
 }
 
 export const photoCaptions: Record<string, PhotoCaption> = {
-  'collage-05-shoot-my-work-gallery.jpg': { title: 'Shoot: My Work Gallery', client: 'PHOTOGRAPHY · 2025' },
+  'collage-05-shoot-my-work-gallery.jpg': { title: 'Shoot: My Work Gallery', client: 'PHOTOGRAPHY  },
   'collage-06-event-gallery.jpg': { title: 'Event Gallery', client: 'PHOTOGRAPHY },
 };
 
