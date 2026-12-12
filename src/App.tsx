@@ -148,7 +148,7 @@ function IntroScreen({ menuIndex, onMenuChange, onMenuAction, prefersReducedMoti
           <div className="intro-hero-glow-crimson" />
           <div className="intro-hero-glow-blue" />
           <motion.img
-            src="/images/workspace-hero.png"
+            src={content.identity.workspaceHero}
             alt="Vedansh's video editing workspace"
             className="intro-hero-img"
             loading="eager"
@@ -324,7 +324,7 @@ function ContactScreen() {
   return (
     <motion.section className="page-screen contact-screen" {...pageTransition} aria-label="Contact">
       <div className="contact-layout">
-        <div className="contact-person"><div className="contact-heading-block"><p className="section-kicker">{content.contact.eyebrow}</p><h1 className="page-title">{content.contact.title}</h1></div><div className="contact-photo-wrap"><div className="contact-ring" /><img src="/images/me-lifestyle.png" alt="Vedansh Jethwa" loading="lazy" decoding="async" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} /></div><h2>{content.identity.name}</h2><p>{content.identity.contactSubtitle}</p><div className="social-list">{socialLinks.map((social) => (
+        <div className="contact-person"><div className="contact-heading-block"><p className="section-kicker">{content.contact.eyebrow}</p><h1 className="page-title">{content.contact.title}</h1></div><div className="contact-photo-wrap"><div className="contact-ring" /><img src={content.identity.contactPhoto} alt="Vedansh Jethwa" loading="lazy" decoding="async" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} /></div><h2>{content.identity.name}</h2><p>{content.identity.contactSubtitle}</p><div className="social-list">{socialLinks.map((social) => (
           <a key={social.platform} className="social-row glass" href={social.href} target="_blank" rel="noopener noreferrer">
             <span className="social-mark"><SocialIcon platform={social.platform} /></span>
             <span className="social-copy"><b>{social.name}</b></span>
