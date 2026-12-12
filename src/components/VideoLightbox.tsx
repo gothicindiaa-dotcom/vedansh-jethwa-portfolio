@@ -172,11 +172,11 @@ export function VideoLightbox({ item, items, onClose, onChange }: VideoLightboxP
             {photoItem ? (
               photoFailed ? <span className="photo-error-tile lightbox-photo-error"><ImageIcon size={20} aria-hidden="true" /></span> : (
                 <div className="lightbox-photo-stage" onPointerDown={handlePhotoPointerDown} onPointerMove={handlePhotoPointerMove} onPointerUp={handlePhotoPointerUp} onPointerCancel={handlePhotoPointerUp}>
-                  <img className="lightbox-photo" src={item.src} alt={item.alt} loading="lazy" decoding="async" draggable="false" onError={() => setPhotoFailed(true)} style={{ transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})` }} />
+                  <img className="lightbox-photo" src={item.src} alt={item.alt} draggable="false" onError={() => setPhotoFailed(true)} style={{ transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})` }} />
                 </div>
               )
             ) : (
-              item.type === 'video' ? <VideoPlayer project={item} autoPlay muted showControls tapToToggle /> : <SafeImage src={item.src} alt={item.alt} loading="lazy" decoding="async" className="lightbox-image" />
+              item.type === 'video' ? <VideoPlayer project={item} autoPlay muted showControls tapToToggle /> : <SafeImage src={item.src} fallbackSrc={item.thumbnail} alt={item.alt} className="lightbox-image" />
             )}
           </div>
           <div className="lightbox-info">

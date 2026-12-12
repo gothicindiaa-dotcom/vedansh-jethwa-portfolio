@@ -1,11 +1,20 @@
 import { useState, type ImgHTMLAttributes } from 'react';
 
-type SafeImageProps = Omit<ImgHTMLAttributes<HTMLImageElement>, 'onError'>;
+interface SafeImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'onError'> {
+  fallbackSrc?: string;
+  fallbackLabel?: string;
+}
 
-export function SafeImage({ className = '', alt = '', ...props }: SafeImageProps) {
-  const [failed, setFailed] = useState(false);
+export function SafeImage({ fallbackSrc, fallbackLabel = 'VJ', className = '', alt = '', ...props }: SafeImageProps) {
+  const [stage, setStage] = useState(0);
 
-  if (failed) return <span className={`image-fallback ${className}`} aria-hidden="true" />;
+  if (stage === 1 && fallbackSrc) {
+    return <img {...props} src={fallbackSrc} alt={alt} className={className} onError={() => setStage(2)} />;
+  }
 
-  return <img {...props} alt={alt} className={className} onError={() => setFailed(true)} />;
+  if (stage === 2 || (stage === 1 && !fallbackSrc)) {
+    return <span className={`image-fallback ${className}`} aria-label={alt || fallbackLabel}>{fallbackLabel}</span>;
+  }
+
+  return <img {...props} alt={alt} className={className} onError={() => setStage(1)} />;
 }
