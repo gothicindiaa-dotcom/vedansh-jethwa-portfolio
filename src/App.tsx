@@ -107,9 +107,6 @@ function App() {
             ))}
           </nav>
         )}
-        <div className="topbar-meta">
-          <span className="status-dot" aria-hidden="true" />
-        </div>
       </header>
 
       <main className="screen-stage">
@@ -154,8 +151,8 @@ function IntroScreen({ menuIndex, onMenuChange, onMenuAction, prefersReducedMoti
             loading="eager"
             onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
             {...(prefersReducedMotion ? {} : {
-              initial: { opacity: 0, y: 24, scale: 0.96 },
-              animate: { opacity: 1, y: 0, scale: 1 },
+              initial: { y: 24, scale: 0.96 },
+              animate: { y: 0, scale: 1 },
               transition: { duration: 0.7, ease: 'easeOut' },
             })}
           />
@@ -195,25 +192,18 @@ function IntroScreen({ menuIndex, onMenuChange, onMenuAction, prefersReducedMoti
 function ProfileScreen({ prefersReducedMotion }: { prefersReducedMotion: boolean }) {
   return (
     <motion.section className="page-screen profile-screen" {...(prefersReducedMotion ? {} : pageTransition)} aria-label="Profile">
-      <div className="page-heading profile-heading">
-        <div><p className="profile-hello">{content.profile.hello}</p><h1 className="profile-name"><span>VEDANSH</span><span>JETHWA</span></h1></div>
-      </div>
       <div className="profile-layout">
         <div className="profile-portrait-column">
+          <div className="page-heading profile-heading">
+            <div><p className="profile-hello">{content.profile.hello}</p><h1 className="profile-name"><span>VEDANSH</span><span>JETHWA</span></h1></div>
+          </div>
           <div className="profile-portrait-glow" aria-hidden="true" />
-          <motion.img
+          <img
             src="/images/me-night.png"
             alt="Vedansh Jethwa"
             className="profile-portrait-img"
-            loading="lazy"
+            loading="eager"
             decoding="async"
-            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
-            {...(prefersReducedMotion ? {} : {
-              initial: { opacity: 0, y: 14 },
-              whileInView: { opacity: 1, y: 0 },
-              viewport: { once: true, amount: 0.2 },
-              transition: { duration: 0.7, ease: 'easeOut' },
-            })}
           />
           <div className="spark spark-a" /><div className="spark spark-b" /><div className="spark spark-c" />
         </div>
@@ -266,6 +256,8 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
   const [showreelPlaying, setShowreelPlaying] = useState(true);
   const [visiblePhotoCount, setVisiblePhotoCount] = useState(12);
   const filteredProjects = useMemo(() => filter === 'all' ? content.projects : content.projects.filter((project) => project.category === filter), [filter]);
+  const singleColumnProjects = filteredProjects.filter((project) => project.category === 'reels' || project.orientation === 'square');
+  const lastSingleProjectId = singleColumnProjects.length % 2 === 1 ? singleColumnProjects[singleColumnProjects.length - 1]?.id : undefined;
   const showreel = content.projects[0];
   const allItems: LightboxItem[] = [...content.projects, ...collagePhotos];
   const currentCount = filter === 'all' ? allItems.length : filter === 'photo' ? individualPhotos.length : filteredProjects.length;
@@ -289,7 +281,7 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
         <PhotographyGallery photos={individualPhotos} collages={collagePhotos} visibleCount={visiblePhotoCount} onLoadMore={() => setVisiblePhotoCount((count) => count + 12)} onSelect={selectPhoto} />
       ) : (
         <div className="project-grid">
-          {filteredProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} onSelect={selectProject} />)}
+          {filteredProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} spanLastSingle={project.id === lastSingleProjectId} onSelect={selectProject} />)}
           {filter === 'all' && collagePhotos.map((photo) => <PhotoCollageCard key={photo.id} photo={photo} variant="all" onSelect={selectPhoto} />)}
           {filter === 'all' && <ViewAllPhotosCard count={individualPhotos.length} onClick={() => setFilter('photo')} />}
         </div>
@@ -299,12 +291,12 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
   );
 }
 
-function ProjectCard({ project, index, onSelect }: { project: Project; index: number; onSelect: (project: Project) => void }) {
+function ProjectCard({ project, index, spanLastSingle, onSelect }: { project: Project; index: number; spanLastSingle: boolean; onSelect: (project: Project) => void }) {
   return (
-    <motion.button type="button" className={`project-card card-${project.orientation} card-${project.category}`} onClick={() => onSelect(project)} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: index * 0.05 }}>
+    <motion.button type="button" className={`project-card card-${project.orientation} card-${project.category} ${spanLastSingle ? 'card-last-single' : ''}`} onClick={() => onSelect(project)} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: index * 0.05 }}>
       <SafeImage src={project.thumbnail} alt={project.alt} loading="lazy" />
       {project.duration && <span className="duration-badge glass">{project.duration}</span>}
-      <div className="card-overlay"><div className="card-label glass"><span className="card-category">{project.category.toUpperCase()} / {project.year}</span><h2>{project.title}</h2></div>{project.type === 'video' && <span className={`play-mark glass ${project.category === 'video' ? 'play-mark-centered' : ''}`}><Play size={14} fill="currentColor" /></span>}</div>
+      <div className="card-overlay"><div className="card-label glass"><span className="card-category">{project.category.toUpperCase()} · {project.year}</span><h2>{project.title}</h2></div>{project.type === 'video' && <span className={`play-mark glass ${project.category === 'video' ? 'play-mark-centered' : ''}`}><Play size={14} fill="currentColor" /></span>}</div>
     </motion.button>
   );
 }
