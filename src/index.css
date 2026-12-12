@@ -367,3 +367,62 @@ video::-webkit-media-controls, video::-webkit-media-controls-start-playback-butt
   .experience-item small { font-size: 13px; }
   .experience-logo { width: 40px; height: 40px; }
 }
+
+* { max-width: 100%; }
+html, body, #root { overflow-x: hidden; }
+img, video { max-width: 100%; }
+.intro-screen, .page-screen { width: min(100%, 1200px); max-width: 1200px; margin-inline: auto; padding-inline: clamp(20px, 4.45vw, 64px); padding-bottom: calc(120px + env(safe-area-inset-bottom)); gap: clamp(20px, 3vw, 40px); }
+.intro-layout, .profile-layout, .contact-layout, .showreel-wrap, .project-toolbar, .project-grid, .photography-section { width: 100%; max-width: 1200px; min-width: 0; }
+.intro-hero-wrap { width: min(100%, 560px); justify-self: center; -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.intro-hero-img { width: min(100%, 560px); max-width: 100%; -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.contact-heading-block { margin-bottom: clamp(24px, 3vw, 32px); }
+.contact-heading-block .page-title { font-size: clamp(2.75rem, 6vw, 5rem); }
+.contact-photo-wrap { width: clamp(220px, 70vw, 340px); aspect-ratio: 1 / 1; overflow: hidden; border-radius: 50%; margin: 0 auto 28px; }
+.contact-photo-wrap img, .contact-photo-wrap .image-fallback { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 72%; }
+.contact-ring { border-radius: 50%; transform: rotate(-35deg); }
+.social-list { width: min(100%, 520px); margin-inline: auto; gap: clamp(8px, 1.4vw, 12px); }
+.social-row { width: 100%; height: 72px; min-height: 72px; }
+.social-copy { align-items: center; }
+.project-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); }
+.project-card { grid-column: auto; aspect-ratio: 3 / 4; }
+.project-card.card-reels { grid-column: auto; aspect-ratio: 3 / 4; }
+.project-card.card-video, .project-card.card-landscape { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+.project-card img, .project-card .image-fallback { object-fit: cover; max-width: 100%; }
+.card-overlay { padding: 10px; }
+.card-label { max-width: calc(100% - 64px); padding: 10px 12px; border-radius: 14px; }
+.card-category { font-size: clamp(8px, 2.2vw, 11px); letter-spacing: .12em; }
+.card-overlay h2 { display: -webkit-box; max-width: 100%; overflow: hidden; font-size: clamp(12px, 3.4vw, 16px); line-height: 1.15; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.play-mark, .play-mark-centered { width: 44px; height: 44px; }
+.profile-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); }
+.profile-details, .experience-content { min-width: 0; }
+.body-copy, .experience-item h2, .experience-item p, .experience-item small { overflow-wrap: anywhere; }
+.skill-list { gap: clamp(8px, 1.4vw, 16px); }
+.experience-timeline { grid-template-columns: 1fr; gap: clamp(20px, 3vw, 32px); }
+.thank-you { font-size: clamp(3.5rem, 18vw, 11rem); }
+
+@media (max-width: 767px) {
+  .intro-screen, .page-screen { padding-inline: 20px; }
+  .intro-layout { gap: clamp(20px, 6vw, 32px); }
+  .intro-hero-wrap { max-height: 36svh; }
+  .intro-hero-img { max-height: 36svh; }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .project-card.card-video, .project-card.card-landscape { grid-column: 1 / -1; }
+  .project-grid > .project-card.card-reels:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .play-mark, .play-mark-centered { width: 34px; height: 34px; }
+  .contact-photo-wrap { width: clamp(220px, 70vw, 340px); }
+  .thank-you { font-size: clamp(3.5rem, 18vw, 5.5rem); }
+  .profile-layout { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .intro-screen, .page-screen { padding-inline: 32px; }
+  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .project-card.card-video, .project-card.card-landscape { grid-column: 1 / -1; }
+  .play-mark, .play-mark-centered { width: 44px; height: 44px; }
+}
+
+@media (min-width: 1024px) {
+  .intro-screen, .page-screen { padding-inline: 64px; }
+  .profile-layout { grid-template-columns: minmax(280px, 400px) minmax(0, 1fr); }
+  .experience-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
