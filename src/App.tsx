@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { FaDiscord, FaInstagram, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
 import { type FormEvent, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { FaceCrop } from '@/components/FaceCrop';
 import { SafeImage } from '@/components/SafeImage';
 import { VideoLightbox } from '@/components/VideoLightbox';
 import { VideoPlayer } from '@/components/VideoPlayer';
@@ -139,7 +140,7 @@ function IntroScreen({ menuIndex, onMenuChange, onMenuAction, prefersReducedMoti
       <div className="intro-layout">
         <div className="intro-portrait-wrap">
           <div className="red-shape" aria-hidden="true" />
-          <div className="portrait-cutout"><SafeImage src={content.identity.portrait} fallbackSrc={content.identity.portraitFallback} alt={content.identity.portraitAlt} /></div>
+          <div className="portrait-cutout"><FaceCrop alt={content.identity.lifestyleAlt} eager /></div>
         </div>
         <div className="intro-copy">
           <div className="intro-title-row">
@@ -182,7 +183,7 @@ function ProfileScreen({ prefersReducedMotion }: { prefersReducedMotion: boolean
       <div className="profile-layout">
         <div className="profile-portrait-column">
           <div className="blue-aura" />
-          <div className="profile-image-frame"><SafeImage src={content.identity.portrait} fallbackSrc={content.identity.portraitFallback} alt={content.identity.portraitAlt} /></div>
+          <motion.div className="profile-image-frame" initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }} whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.7, ease: 'easeOut' }}><SafeImage src={content.identity.workspace} alt={content.identity.workspaceAlt} loading="lazy" decoding="async" className="workspace-image" /></motion.div>
           <div className="spark spark-a" /><div className="spark spark-b" /><div className="spark spark-c" />
         </div>
         <div className="profile-details">
@@ -202,7 +203,7 @@ function ExperienceItem({ item }: { item: ExperienceItem }) {
     <article className="experience-item">
       <span className="experience-dot" aria-hidden="true" />
       <div className="experience-logo" aria-hidden="true">
-        {item.logo ? <img src={item.logo} alt="" /> : item.initials}
+        {item.logo ? <img src={item.logo} alt="" loading="lazy" decoding="async" /> : item.initials}
       </div>
       <div className="experience-content">
         <div className="experience-date-row"><span className="experience-date">{item.period}</span><span className="experience-duration glass">{item.duration}</span>{item.tag && <span className={`experience-tag glass ${item.tag === 'CURRENT' ? 'current' : ''}`}>{item.tag}</span>}</div>
@@ -222,7 +223,7 @@ function SkillChip({ skill }: { skill: Skill }) {
       <button type="button" className={`skill-chip glass ${iconBroken && skill.name === 'Photoshop' ? 'photoshop-fallback-tile' : ''}`} title={skill.name} aria-label={skill.name} aria-expanded={showLabel} onClick={() => setShowLabel((value) => !value)}>
         {iconBroken
           ? <span className="skill-fallback" style={{ background: skill.color }}>{skill.mark}</span>
-          : <img src={skill.icon} alt={skill.name} loading="lazy" onError={() => setIconBroken(true)} />}
+          : <img src={skill.icon} alt={skill.name} loading="lazy" decoding="async" onError={() => setIconBroken(true)} />}
       </button>
       <small>{skill.name}</small>
     </div>
@@ -270,7 +271,7 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
 function ProjectCard({ project, index, onSelect }: { project: Project; index: number; onSelect: (project: Project) => void }) {
   return (
     <motion.button type="button" className={`project-card card-${project.orientation} card-${project.category}`} onClick={() => onSelect(project)} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: index * 0.05 }}>
-      <SafeImage src={project.thumbnail} alt={project.alt} loading="lazy" />
+      <SafeImage src={project.thumbnail} alt={project.alt} loading="lazy" decoding="async" />
       {project.duration && <span className="duration-badge glass">{project.duration}</span>}
       <div className="card-overlay"><div className="card-label glass"><span className="card-category">{project.category.toUpperCase()} / {project.year}</span><h2>{project.title}</h2></div>{project.type === 'video' && <span className={`play-mark glass ${project.category === 'video' ? 'play-mark-centered' : ''}`}><Play size={14} fill="currentColor" /></span>}</div>
     </motion.button>
@@ -292,7 +293,7 @@ function ContactScreen() {
   return (
     <motion.section className="page-screen contact-screen" {...pageTransition} aria-label="Contact">
       <div className="contact-layout">
-        <div className="contact-person"><div className="contact-heading-block"><p className="section-kicker">{content.contact.eyebrow}</p><h1 className="page-title">{content.contact.title}</h1></div><div className="contact-photo-wrap"><div className="contact-ring" /><SafeImage src={content.identity.contactPortrait} fallbackSrc={content.identity.contactPortraitFallback} alt={content.identity.portraitAlt} /></div><h2>{content.identity.name}</h2><p>{content.identity.contactSubtitle}</p><div className="social-list">{content.social.map((social) => (
+        <div className="contact-person"><div className="contact-heading-block"><p className="section-kicker">{content.contact.eyebrow}</p><h1 className="page-title">{content.contact.title}</h1></div><div className="contact-photo-wrap"><div className="contact-ring" /><FaceCrop alt={content.identity.lifestyleAlt} loading="lazy" /></div><h2>{content.identity.name}</h2><p>{content.identity.contactSubtitle}</p><div className="social-list">{content.social.map((social) => (
           <a key={social.platform} className="social-row glass" href={social.url} target="_blank" rel="noopener noreferrer">
             <span className="social-mark"><SocialIcon platform={social.platform} /></span>
             <span className="social-copy"><b>{social.name}</b><small>{social.handle}</small></span>
