@@ -34,6 +34,13 @@ const pageTransition = {
 
 const menuTargets: Screen[] = ['profile', 'project', 'contact'];
 
+const socialLinks: Array<{ platform: SocialPlatform; name: string; href: string }> = [
+  { platform: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/rukute.111/' },
+  { platform: 'x', name: 'X', href: 'https://x.com/vedansh574' },
+  { platform: 'discord', name: 'Discord', href: 'https://discord.gg/wvVwnppK' },
+  { platform: 'whatsapp', name: 'WhatsApp', href: 'https://wa.me/message/BUTFJRRCJNF6N1' },
+];
+
 function App() {
   const [screen, setScreen] = useState<Screen>('intro');
   const [menuIndex, setMenuIndex] = useState(0);
@@ -317,10 +324,10 @@ function ContactScreen() {
   return (
     <motion.section className="page-screen contact-screen" {...pageTransition} aria-label="Contact">
       <div className="contact-layout">
-        <div className="contact-person"><div className="contact-heading-block"><p className="section-kicker">{content.contact.eyebrow}</p><h1 className="page-title">{content.contact.title}</h1></div><div className="contact-photo-wrap"><div className="contact-ring" /><img src="/images/me-lifestyle.png" alt="Vedansh Jethwa" loading="lazy" decoding="async" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} /></div><h2>{content.identity.name}</h2><p>{content.identity.contactSubtitle}</p><div className="social-list">{content.social.map((social) => (
-          <a key={social.platform} className="social-row glass" href={social.url} target="_blank" rel="noopener noreferrer">
+        <div className="contact-person"><div className="contact-heading-block"><p className="section-kicker">{content.contact.eyebrow}</p><h1 className="page-title">{content.contact.title}</h1></div><div className="contact-photo-wrap"><div className="contact-ring" /><img src="/images/me-lifestyle.png" alt="Vedansh Jethwa" loading="lazy" decoding="async" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} /></div><h2>{content.identity.name}</h2><p>{content.identity.contactSubtitle}</p><div className="social-list">{socialLinks.map((social) => (
+          <a key={social.platform} className="social-row glass" href={social.href} target="_blank" rel="noopener noreferrer">
             <span className="social-mark"><SocialIcon platform={social.platform} /></span>
-            <span className="social-copy"><b>{social.name}</b><small>{social.handle}</small></span>
+            <span className="social-copy"><b>{social.name}</b></span>
             <ExternalLink size={16} className="social-arrow" />
           </a>
         ))}</div></div>
