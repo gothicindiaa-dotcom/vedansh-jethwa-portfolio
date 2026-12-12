@@ -137,9 +137,21 @@ function IntroScreen({ menuIndex, onMenuChange, onMenuAction, prefersReducedMoti
   return (
     <motion.section className="intro-screen" {...(prefersReducedMotion ? {} : pageTransition)} aria-label="Portfolio introduction">
       <div className="intro-layout">
-        <div className="intro-portrait-wrap">
-          <div className="red-shape" aria-hidden="true" />
-          <div className="portrait-cutout"><SafeImage src={content.identity.portrait} fallbackSrc={content.identity.portraitFallback} alt={content.identity.portraitAlt} /></div>
+        <div className="intro-hero-wrap" aria-hidden="true">
+          <div className="intro-hero-glow-crimson" />
+          <div className="intro-hero-glow-blue" />
+          <motion.img
+            src="/images/workspace-hero.png"
+            alt="Vedansh's video editing workspace"
+            className="intro-hero-img"
+            loading="eager"
+            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+            {...(prefersReducedMotion ? {} : {
+              initial: { opacity: 0, y: 24, scale: 0.96 },
+              animate: { opacity: 1, y: 0, scale: 1 },
+              transition: { duration: 0.7, ease: 'easeOut' },
+            })}
+          />
         </div>
         <div className="intro-copy">
           <div className="intro-title-row">
@@ -181,8 +193,21 @@ function ProfileScreen({ prefersReducedMotion }: { prefersReducedMotion: boolean
       </div>
       <div className="profile-layout">
         <div className="profile-portrait-column">
-          <div className="blue-aura" />
-          <div className="profile-image-frame"><SafeImage src={content.identity.portrait} fallbackSrc={content.identity.portraitFallback} alt={content.identity.portraitAlt} /></div>
+          <div className="profile-portrait-glow" aria-hidden="true" />
+          <motion.img
+            src="/images/me-night.png"
+            alt="Vedansh Jethwa"
+            className="profile-portrait-img"
+            loading="lazy"
+            decoding="async"
+            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+            {...(prefersReducedMotion ? {} : {
+              initial: { opacity: 0, y: 14 },
+              whileInView: { opacity: 1, y: 0 },
+              viewport: { once: true, amount: 0.2 },
+              transition: { duration: 0.7, ease: 'easeOut' },
+            })}
+          />
           <div className="spark spark-a" /><div className="spark spark-b" /><div className="spark spark-c" />
         </div>
         <div className="profile-details">
@@ -292,7 +317,7 @@ function ContactScreen() {
   return (
     <motion.section className="page-screen contact-screen" {...pageTransition} aria-label="Contact">
       <div className="contact-layout">
-        <div className="contact-person"><div className="contact-heading-block"><p className="section-kicker">{content.contact.eyebrow}</p><h1 className="page-title">{content.contact.title}</h1></div><div className="contact-photo-wrap"><div className="contact-ring" /><SafeImage src={content.identity.contactPortrait} fallbackSrc={content.identity.contactPortraitFallback} alt={content.identity.portraitAlt} /></div><h2>{content.identity.name}</h2><p>{content.identity.contactSubtitle}</p><div className="social-list">{content.social.map((social) => (
+        <div className="contact-person"><div className="contact-heading-block"><p className="section-kicker">{content.contact.eyebrow}</p><h1 className="page-title">{content.contact.title}</h1></div><div className="contact-photo-wrap"><div className="contact-ring" /><img src="/images/me-lifestyle.png" alt="Vedansh Jethwa" loading="lazy" decoding="async" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} /></div><h2>{content.identity.name}</h2><p>{content.identity.contactSubtitle}</p><div className="social-list">{content.social.map((social) => (
           <a key={social.platform} className="social-row glass" href={social.url} target="_blank" rel="noopener noreferrer">
             <span className="social-mark"><SocialIcon platform={social.platform} /></span>
             <span className="social-copy"><b>{social.name}</b><small>{social.handle}</small></span>
