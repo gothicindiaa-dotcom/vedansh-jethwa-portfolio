@@ -115,7 +115,7 @@ export const content = {
   skills: [
     { name: 'CapCut', icon: '/images/logos/capcut.png', mark: 'CC', color: '#000000' },
     { name: 'VN', icon: '/images/logos/vn.png', mark: 'VN', color: '#00c8c8' },
-    { name: 'Filmora', icon: '/images/icons/filmora-v2.png?v=2', mark: 'WF', color: '#111111' },
+    { name: 'Filmora', icon: '/images/icons/image.png', mark: 'WF', color: '#111111' },
     { name: 'Canva', icon: '/images/logos/canva.png', mark: 'CA', color: '#00c4cc' },
     { name: 'Photoshop', icon: '/images/icons/photoshop.png', mark: 'Ps', color: '#001e36' },
     { name: 'Alight Motion', icon: '/images/logos/alight-motion.png', mark: 'AM', color: '#101010' },
