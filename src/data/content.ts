@@ -83,7 +83,7 @@ export const content = {
     year: '',
     label: 'CONTENT CREATOR',
     kicker: 'HELLO, I AM ',
-    menu: ['profile', 'Project', 'Contact'],
+    menu: ['Experience', 'Project', 'Contact'],
     note: 'Press ↑ ↓ to navigate · Enter to select',
     title: 'VEDANSH',
     archiveLabel: 'ARCHIVE 01—25',
