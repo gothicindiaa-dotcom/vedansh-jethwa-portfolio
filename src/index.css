@@ -695,3 +695,68 @@ img, video { max-width: 100%; }
     linear-gradient(90deg, rgba(2, 4, 6, .98) 0%, rgba(2, 7, 11, .74) 35%, rgba(3, 20, 32, .56) 75%, rgba(2, 4, 6, .94) 100%),
     linear-gradient(0deg, rgba(2, 4, 6, .95), transparent 30%, rgba(2, 4, 6, .68));
 }
+
+/* ---- Balanced full-screen background ---- */
+.app-shell {
+  background: #030507;
+}
+.app-shell::before {
+  background: #030507;
+  opacity: 1;
+}
+.noise {
+  inset: 0;
+  z-index: 0;
+  transform: none;
+}
+.ambient-glow {
+  inset: 0;
+  z-index: -1;
+  border-radius: 0;
+  filter: none;
+  animation: balanced-fog-drift 30s ease-in-out infinite alternate;
+}
+.ambient-glow-one {
+  display: block;
+  background:
+    radial-gradient(ellipse 60vw 60vw at 25% 55%, rgba(14, 52, 80, .55), transparent 70%),
+    radial-gradient(ellipse 60vw 60vw at 75% 35%, rgba(14, 52, 80, .55), transparent 70%);
+}
+.ambient-glow-two {
+  display: block;
+  animation-delay: -15s;
+  background:
+    radial-gradient(ellipse 38vw 38vw at 15% 15%, rgba(11, 58, 99, .35), transparent 70%),
+    radial-gradient(ellipse 38vw 38vw at 85% 15%, rgba(11, 58, 99, .35), transparent 70%),
+    radial-gradient(circle at 10% 90%, rgba(179, 18, 43, .13), transparent 27%);
+}
+.ambient-glow-three {
+  display: block;
+  animation-delay: -10s;
+  background: radial-gradient(ellipse 50vw 45vw at 50% 52%, rgba(14, 52, 80, .12), transparent 72%);
+}
+.intro-overlay {
+  background: transparent;
+}
+.intro-hero-glow-blue {
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 25% 55%, rgba(14, 52, 80, .55), transparent 70%),
+    radial-gradient(circle at 75% 45%, rgba(11, 58, 99, .35), transparent 70%);
+  filter: none;
+}
+.app-shell::after {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0, 0, 0, .58) 100%);
+  content: '';
+}
+@keyframes balanced-fog-drift {
+  from { transform: translate3d(-20px, 8px, 0); }
+  to { transform: translate3d(20px, -8px, 0); }
+}

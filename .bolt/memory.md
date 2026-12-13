@@ -12,8 +12,8 @@
 
 ## Visual design & UX direction
 
-- **Background (current sanctioned spec):** very dark charcoal-blue base (~#080d12 → #0f1b23), lighter center, darker corners; soft blurred dark green-teal radial glow center-right; gentle teal lower-center glow ~rgba(40,90,95,0.18); film grain (inline SVG feTurbulence, opacity ~0.07, mix-blend overlay); vignette radial-gradient (transparent 55% → rgba(0,0,0,0.6)); fixed layers `inset:0; pointer-events:none; z-index:-1`. Old background + star dot particles removed.
-- **Latest change: Version 11's right-side blue glow restored across Hero, Experience, Project, Contact via a final CSS-only stylesheet override** — no structural, content, image, glass, animation, or interaction changes. Typecheck + production build pass; browser visual confirmation at 390/820/1440px still pending.
+- **Background (current sanctioned spec):** very dark charcoal-blue base (~#080d12 → #0f1b23); soft blurred dark green-teal radial glow center-right; gentle teal lower-center glow ~rgba(40,90,95,0.18); film grain (inline SVG feTurbulence, opacity ~0.07, mix-blend overlay); fixed layers `inset:0; pointer-events:none; z-index:-1`.
+- **Background balancing (latest):** mirrored navy-teal glows for equal left/right brightness — left: large radial rgba(14,52,80,0.55) at 25% 55% (~60vw wide, behind hero photo) + softer rgba(11,58,99,0.35) at 15% 15%; right-side glow kept as-is. Directional dark gradients (e.g. `linear-gradient(to right, rgba(0,0,0,0.55), …)`) and right-only glows removed; no seams/vertical edges. Vignette centered (ellipse at 50% 50%) so corners darken equally. Fog blobs drift via translate only (both directions, no filter: blur). Applied on all 4 screens, fixed while scrolling, behind everything. CSS-only, no structural/content changes. Typecheck + build pass; visual verification at 1366×768 and 390×844 pending.
 - Accents: crimson #B3122B, light-blue pill/CTA #BFDFFF, white; silver-gradient condensed display headings (Anton/Bebas Neue), body Montserrat; small labels monospace.
 - **Settings system fully removed**: no Options modal, SettingsContext, localStorage settings, Web Audio. Glass styles unconditional; animations always on (only `prefers-reduced-motion` respected); showreel autoplays muted in view; root font-size 16px.
 - **Intro desktop hero:** top-right "VISUAL STORYTELLER · JETHWA" label beside white dot — monospace 11px, letter-spacing 0.2em, rgba(255,255,255,0.55), absolute right-aligned, intro-only. Left vertical rail (hidden on phones): "INDEPENDENT VISUAL ARCHIVE" / "SCROLL / SELECT", monospace 10px, letter-spacing 0.25em, `writing-mode: vertical-rl` + rotate(180deg), left 28px, top 50%. Labels live in editable content fields.
@@ -38,8 +38,8 @@
 - Single content source `src/data/content.ts`; socials keyed `instagram`/`x`/`discord`/`whatsapp`; no hard-coded text in components. Video schema `{ id, title, category, type, source, src, thumbnail, orientation, duration? }`; upload-and-paste-link workflow; `/shorts/` → `reels`. Optional `src/data/photos.ts` captions; photos sorted by filename; collages collage-01…04.
 - Reusable `<VideoPlayer />` / `<VideoLightbox />`; photos reuse lightbox design; `SafeImage` for fallbacks; framer-motion via `motion.img`.
 - Image assets under `/images/*` mostly absent; safe fallbacks — never fake/redraw logos. Verify file existence and loadability before wiring (user mandates: save/confirm new images first, then delete old files).
-- Hard rules: change only requested items; fonts/colors may not change except the sanctioned background spec; never break navigation, video playback, lightbox, keyboard control, animations. ErrorBoundary mandatory — never blank screens. Responsive correctness on every change; user verifies at 390/768/1440px (background work targets 390/820/1440; mobile intro otherwise unchanged).
-- Background work now implemented: teal glow layers + V11 blue right-side glow via final CSS override; prefer CSS-only overrides for background tweaks to avoid touching structure.
+- Hard rules: change only requested items; fonts/colors may not change except the sanctioned background spec; never break navigation, video playback, lightbox, keyboard control, animations. ErrorBoundary mandatory — never blank screens. Responsive correctness on every change; user verifies at 390/768/1440px (background work targets 390×844/1366×768; mobile intro otherwise unchanged).
+- Background tweaks: prefer CSS-only overrides/final stylesheets to avoid touching structure; background changes apply site-wide, fixed, behind all content.
 
 ## Open questions & assumptions
 
@@ -48,4 +48,4 @@
 - `/images/me-night.png` still missing — Profil portrait renders empty until dropped into `/public/images/`.
 - `/images/icons/photoshop.png` still missing — fallback tile in use.
 - Video entries with placeholder titles/links inside brackets skipped — real links pending from user.
-- V11 blue glow restore + background swap need user visual confirmation at 390/820/1440px on all 4 pages.
+- Background balance (mirrored glows, symmetric vignette) needs user visual confirmation at 1366×768 and 390×844: equal left/right brightness, no mid-screen seam, text readability.
