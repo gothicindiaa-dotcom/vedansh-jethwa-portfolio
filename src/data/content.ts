@@ -90,7 +90,7 @@ export const content = {
     scrollHint: 'Scroll to explore',
   },
   navigation: [
-    { id: 'profile' as Screen, label: 'Profil', mobileLabel: 'Profil', number: '01' },
+    { id: 'profile' as Screen, label: 'Experience', mobileLabel: 'Profil', number: '01' },
     { id: 'project' as Screen, label: 'Project', mobileLabel: 'Project', number: '02' },
     { id: 'contact' as Screen, label: 'Contact', mobileLabel: 'Contact', number: '03' },
   ],
