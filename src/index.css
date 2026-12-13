@@ -28,7 +28,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 a { color: inherit; text-decoration: none; }
 
 .app-shell { position: relative; min-height: 100svh; overflow-x: hidden; isolation: isolate; background: radial-gradient(circle at 62% 28%, rgba(5, 54, 88, .58), transparent 40%), radial-gradient(circle at 10% 90%, rgba(179, 18, 43, .13), transparent 27%), #030507; }
-.app-shell::before { position: fixed; inset: 0; z-index: -4; background: linear-gradient(125deg, #020305 0%, #020609 40%, #061e34 72%, #020406 100%); content: ''; opacity: .700; }
+.app-shell::before { position: fixed; inset: 0; z-index: -4; background: linear-gradient(125deg, #020305 0%, #020609 400%, #061e34 72%, #020406 100%); content: ''; opacity: .74; }
 .noise { position: fixed; inset: -50%; z-index: 10; pointer-events: none; opacity: .055; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E"); transform: rotate(8deg); }
 .ambient-glow { position: fixed; z-index: -2; border-radius: 999px; filter: blur(80px); pointer-events: none; animation: orb-drift 16s ease-in-out infinite; }
 .ambient-glow-one { top: 16%; right: 10%; width: 30vw; height: 30vw; background: rgba(7, 89, 145, .12); }
