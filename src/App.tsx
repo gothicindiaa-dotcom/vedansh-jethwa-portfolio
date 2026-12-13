@@ -140,21 +140,50 @@ interface IntroScreenProps {
 function IntroScreen({ menuIndex, onMenuChange, onMenuAction, prefersReducedMotion }: IntroScreenProps) {
   return (
     <motion.section className="intro-screen" {...(prefersReducedMotion ? {} : pageTransition)} aria-label="Portfolio introduction">
-      <div className="menu-list" role="menu" aria-label="Intro menu">
-        {content.intro.menu.map((item, index) => (
-          <button
-            key={item}
-            type="button"
-            role="menuitem"
-            className={`menu-item ${menuIndex === index ? 'selected' : ''}`}
-            onMouseEnter={() => onMenuChange(index)}
-            onClick={() => onMenuAction(index)}
-          >
-            <span className="menu-arrow">{menuIndex === index ? <ChevronRight size={15} /> : <span />}</span>{item}
-          </button>
-        ))}
+      <div className="intro-layout">
+        <div className="intro-hero-wrap" aria-hidden="true">
+          <div className="intro-hero-glow-crimson" />
+          <div className="intro-hero-glow-blue" />
+          <motion.img
+            src={content.identity.workspaceHero}
+            alt="Vedansh's video editing workspace"
+            className="intro-hero-img"
+            loading="eager"
+            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+            {...(prefersReducedMotion ? {} : {
+              initial: { y: 24, scale: 0.96 },
+              animate: { y: 0, scale: 1 },
+              transition: { duration: 0.7, ease: 'easeOut' },
+            })}
+          />
+        </div>
+        <div className="intro-copy">
+          <div className="intro-title-row">
+            <div>
+              <p className="section-kicker">{content.intro.kicker}</p>
+              <h1 className="display-title">{content.intro.title}</h1>
+            </div>
+            <div className="title-year">{content.intro.year}</div>
+          </div>
+          <div className="creator-check"><span className="check-box"><Check size={10} /></span><span>{content.intro.label}</span></div>
+          <p className="intro-bio">{content.identity.bio}</p>
+          <div className="menu-list" role="menu" aria-label="Intro menu">
+            {content.intro.menu.map((item, index) => (
+              <button
+                key={item}
+                type="button"
+                role="menuitem"
+                className={`menu-item ${menuIndex === index ? 'selected' : ''}`}
+                onMouseEnter={() => onMenuChange(index)}
+                onClick={() => onMenuAction(index)}
+              >
+                <span className="menu-arrow">{menuIndex === index ? <ChevronRight size={15} /> : <span />}</span>{item}
+              </button>
+            ))}
+          </div>
+          <p className="keyboard-note"><span className="keycap"><ArrowUp size={10} /></span><span className="keycap"><ArrowDown size={10} /></span> {content.intro.note}</p>
+        </div>
       </div>
-      <p className="keyboard-note"><span className="keycap"><ArrowUp size={10} /></span><span className="keycap"><ArrowDown size={10} /></span> {content.intro.note}</p>
       <div className="intro-footer"><span>{content.identity.footer}</span><span className="line" /><span>{content.identity.role}</span></div>
     </motion.section>
   );
@@ -163,10 +192,28 @@ function IntroScreen({ menuIndex, onMenuChange, onMenuAction, prefersReducedMoti
 function ProfileScreen({ prefersReducedMotion }: { prefersReducedMotion: boolean }) {
   return (
     <motion.section className="page-screen profile-screen" {...(prefersReducedMotion ? {} : pageTransition)} aria-label="Profile">
-      <div className="page-heading profile-heading">
-        <div><p className="profile-hello">{content.profile.hello}</p><h1 className="profile-name"><span>VEDANSH</span><span>JETHWA</span></h1></div>
+      <div className="profile-layout">
+        <div className="profile-portrait-column">
+          <div className="page-heading profile-heading">
+            <div><p className="profile-hello">{content.profile.hello}</p><h1 className="profile-name"><span>VEDANSH</span><span>JETHWA</span></h1></div>
+          </div>
+          <div className="profile-portrait-glow" aria-hidden="true" />
+          <img
+            src="/images/me-night.png"
+            alt="Vedansh Jethwa"
+            className="profile-portrait-img"
+            loading="eager"
+            decoding="async"
+          />
+          <div className="spark spark-a" /><div className="spark spark-b" /><div className="spark spark-c" />
+        </div>
+        <div className="profile-details">
+          <div className="about-block"><p className="label-line">{content.profile.aboutLabel} <span /></p><p className="body-copy">{content.identity.about}</p></div>
+          <div className="skills-block"><p className="label-line">{content.profile.softwareLabel} <span /></p><div className="skill-list">{content.skills.map((skill) => <SkillChip key={skill.name} skill={skill} />)}</div></div>
+          <div className="experience-block"><p className="label-line">{content.profile.experienceLabel} <span className="experience-badge">{content.profile.experienceBadge}</span></p><div className="experience-timeline">{content.profile.experience.map((item) => <ExperienceItem key={`${item.company}-${item.period}`} item={item} />)}</div></div>
+          <div className="skill-tags-block"><p className="label-line">{content.profile.skillsLabel} <span /></p><div className="skill-tags">{content.profile.skills.map((skill) => <span key={skill} className="glass">{skill}</span>)}</div></div>
+        </div>
       </div>
-      <div className="about-block"><p className="label-line">{content.profile.aboutLabel} <span /></p><p className="body-copy">{content.identity.about}</p></div>
       <div className="page-footer"><span>{content.footer.profileLabel}</span><span className="line" /><span>{content.profile.footerNote}</span></div>
     </motion.section>
   );
@@ -224,40 +271,6 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
 
   return (
     <motion.section className="page-screen project-screen" {...(prefersReducedMotion ? {} : pageTransition)} aria-label="Projects">
-      <div className="intro-layout project-intro-block">
-        <div className="intro-hero-wrap" aria-hidden="true">
-          <div className="intro-hero-glow-crimson" />
-          <div className="intro-hero-glow-blue" />
-          <motion.img
-            src={content.identity.workspaceHero}
-            alt="Vedansh's video editing workspace"
-            className="intro-hero-img"
-            loading="eager"
-            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
-            {...(prefersReducedMotion ? {} : {
-              initial: { y: 24, scale: 0.96 },
-              animate: { y: 0, scale: 1 },
-              transition: { duration: 0.7, ease: 'easeOut' },
-            })}
-          />
-        </div>
-        <div className="intro-copy">
-          <div className="intro-title-row">
-            <div>
-              <p className="section-kicker">{content.intro.kicker}</p>
-              <h1 className="display-title">{content.intro.title}</h1>
-            </div>
-            <div className="title-year">{content.intro.year}</div>
-          </div>
-          <div className="creator-check"><span className="check-box"><Check size={10} /></span><span>{content.intro.label}</span></div>
-          <p className="intro-bio">{content.identity.bio}</p>
-        </div>
-      </div>
-      <div className="profile-details project-credentials">
-        <div className="skills-block"><p className="label-line">{content.profile.softwareLabel} <span /></p><div className="skill-list">{content.skills.map((skill) => <SkillChip key={skill.name} skill={skill} />)}</div></div>
-        <div className="experience-block"><p className="label-line">{content.profile.experienceLabel} <span className="experience-badge">{content.profile.experienceBadge}</span></p><div className="experience-timeline">{content.profile.experience.map((item) => <ExperienceItem key={`${item.company}-${item.period}`} item={item} />)}</div></div>
-        <div className="skill-tags-block"><p className="label-line">{content.profile.skillsLabel} <span /></p><div className="skill-tags">{content.profile.skills.map((skill) => <span key={skill} className="glass">{skill}</span>)}</div></div>
-      </div>
       <div className="page-heading project-heading"><div><p className="section-kicker">{content.project.eyebrow}</p><h1 className="page-title">{content.project.title}</h1></div></div>
       <div className="showreel-wrap">
         <div className="showreel-copy"><span className="showreel-tag"><span className="live-dot" /> {content.project.showreelLabel}</span><p>{content.project.showreelFirstLine}<br /><em>{content.project.showreelSecondLine}</em></p><span className="showreel-time">{content.project.showreelTime}</span></div>
