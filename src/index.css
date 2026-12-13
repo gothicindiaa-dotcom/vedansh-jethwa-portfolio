@@ -676,22 +676,31 @@ img, video { max-width: 100%; }
     linear-gradient(0deg, rgba(2, 4, 6, .95), transparent 30%, rgba(2, 4, 6, .68));
 }
 
-/* ---- Version 11 right-side blue glow ---- */
+
+/* ---- FINAL FIX: one consistent dark background across the whole website ---- */
 .app-shell {
   background:
-    radial-gradient(circle at 62% 28%, rgba(5, 54, 88, .58), transparent 40%),
     radial-gradient(circle at 10% 90%, rgba(179, 18, 43, .13), transparent 27%),
-    #030507;
+    #030507 !important;
 }
+
 .app-shell::before {
-  background: linear-gradient(125deg, #020305 0%, #020609 40%, #061e34 72%, #020406 100%);
+  background: linear-gradient(125deg, #020305 0%, #020406 50%, #020406 100%) !important;
   opacity: .74;
 }
-.ambient-glow-one { display: block; }
-.intro-hero-glow-blue { display: block; }
-.profile-portrait-glow { display: block; }
+
+.screen-stage,
+.intro-screen,
+.page-screen {
+  background: transparent !important;
+}
+
 .intro-overlay {
-  background:
-    linear-gradient(90deg, rgba(2, 4, 6, .98) 0%, rgba(2, 7, 11, .74) 35%, rgba(3, 20, 32, .56) 75%, rgba(2, 4, 6, .94) 100%),
-    linear-gradient(0deg, rgba(2, 4, 6, .95), transparent 30%, rgba(2, 4, 6, .68));
+  background: rgba(2, 4, 6, .82) !important;
+}
+
+.ambient-glow-one,
+.intro-hero-glow-blue,
+.profile-portrait-glow {
+  display: none !important;
 }
