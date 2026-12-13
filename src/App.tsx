@@ -97,6 +97,12 @@ function App() {
         <button type="button" className="monogram" aria-label="Return to intro" onClick={() => navigate('intro')}>
           {content.identity.initials}<span className="monogram-dot">.</span>
         </button>
+        {screen === 'intro' && (
+          <div className="topbar-meta" aria-label={content.identity.topbarLabel}>
+            <span className="topbar-meta-label">{content.identity.topbarLabel}</span>
+            <span className="status-dot" aria-hidden="true" />
+          </div>
+        )}
         {screen !== 'intro' && (
           <nav className="nav-bar glass" aria-label="Primary navigation">
             {content.navigation.map((item) => (
@@ -182,6 +188,10 @@ function IntroScreen({ menuIndex, onMenuChange, onMenuAction, prefersReducedMoti
             ))}
           </div>
           <p className="keyboard-note"><span className="keycap"><ArrowUp size={10} /></span><span className="keycap"><ArrowDown size={10} /></span> {content.intro.note}</p>
+        </div>
+        <div className="intro-vertical-rail" hidden aria-hidden="true">
+          <span>{content.intro.archiveLabel}</span>
+          <span>{content.intro.scrollHint}</span>
         </div>
       </div>
       <div className="intro-footer"><span>{content.identity.footer}</span><span className="line" /><span>{content.identity.role}</span></div>

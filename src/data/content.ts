@@ -78,6 +78,7 @@ export const content = {
     contactPhoto: '/images/me-lifestyle.jpg',
     portraitAlt: 'Vedansh Jethwa',
     footer: '© 2025 Vedansh Jethwa',
+    topbarLabel: 'VISUAL STORYTELLER · JETHWA',
   },
   intro: {
     year: '',
@@ -86,8 +87,8 @@ export const content = {
     menu: ['Experience', 'Project', 'Contact'],
     note: 'Press ↑ ↓ to navigate · Enter to select',
     title: 'VEDANSH',
-    archiveLabel: 'ARCHIVE 01—25',
-    scrollHint: 'Scroll to explore',
+    archiveLabel: 'INDEPENDENT VISUAL ARCHIVE',
+    scrollHint: 'SCROLL / SELECT',
   },
   navigation: [
     { id: 'profile' as Screen, label: 'Experience', mobileLabel: 'Profil', number: '01' },

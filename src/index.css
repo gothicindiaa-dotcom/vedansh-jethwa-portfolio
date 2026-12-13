@@ -588,3 +588,71 @@ img, video { max-width: 100%; }
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+@media (min-width: 640px) {
+  .topbar-meta {
+    position: absolute;
+    top: 50%;
+    right: clamp(20px, 4.45vw, 64px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .topbar-meta-label {
+    color: rgba(255, 255, 255, .55);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .2em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .intro-vertical-rail[hidden] {
+    position: absolute;
+    top: 50%;
+    left: 28px;
+    display: flex !important;
+    flex-direction: row;
+    gap: 14px;
+    color: rgba(255, 255, 255, .45);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .25em;
+    line-height: 1;
+    pointer-events: none;
+    text-transform: uppercase;
+    transform: translateY(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+  }
+
+  .intro-screen {
+    gap: 24px;
+  }
+
+  .menu-list {
+    gap: 4px;
+    margin-top: 32px;
+  }
+
+  .menu-item {
+    width: auto;
+    min-height: 36px;
+    justify-content: flex-start;
+    padding: 6px 0;
+  }
+
+  .menu-arrow {
+    display: inline-flex;
+    width: 28px;
+    flex: 0 0 28px;
+    visibility: hidden;
+  }
+
+  .menu-item.selected .menu-arrow {
+    visibility: visible;
+  }
+}
