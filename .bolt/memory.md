@@ -12,14 +12,14 @@
 
 ## Visual design & UX direction
 
-- **Site-wide background (screenshot-inspired charcoal-teal, now implemented):**
+- **Background changed by explicit user request (overriding the earlier "background locked" rule): new site-wide background spec —**
   - Very dark charcoal-blue base, almost black (~#080d12 → #0f1b23), lighter center, darker corners.
   - Large soft blurred dark green-teal radial glow center-right; gentle teal lower-center glow ~rgba(40,90,95,0.18).
   - Film grain: inline SVG feTurbulence data URI, opacity ~0.07, mix-blend-mode overlay.
   - Vignette: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.6) 100%).
-  - Fixed layers (`position: fixed; inset: 0; pointer-events: none; z-index: -1`): base gradient → radial glows (blur, no images) → grain → vignette.
-  - Old background and star dot particles removed entirely. Header strip, glass cards, pills, nav unchanged and readable; content above layers and clickable.
-  - Implemented and verified via typecheck + production build; **no live screenshots taken — final visual check pending in browser at 390/820/1440px across all 4 pages.**
+  - Implemented as fixed layers (`position: fixed; inset: 0; pointer-events: none; z-index: -1`): base gradient → radial glows (blur, no images) → grain → vignette.
+  - **Old background and star dot particles removed entirely.** Header strip, glass cards, pills, nav unchanged and must stay readable; content stays above layers and clickable.
+  - Verification pending at 390/820/1440px across all 4 pages.
 - Accents: crimson #B3122B, light-blue pill/CTA #BFDFFF, white; silver-gradient condensed display headings (Anton/Bebas Neue), body Montserrat; small labels monospace.
 - **Settings system fully removed**: no Options modal, SettingsContext, localStorage settings, Web Audio code. Glass styles unconditional; animations always on (only `prefers-reduced-motion` respected); showreel autoplays muted in view; root font-size 16px.
 - **Intro desktop hero:** top-right "VISUAL STORYTELLER · JETHWA" label beside white dot — monospace 11px, letter-spacing 0.2em, rgba(255,255,255,0.55), 12px gap, absolute, right-aligned to page padding, intro-only. Left vertical rail (hidden on phones): "INDEPENDENT VISUAL ARCHIVE" / "SCROLL / SELECT", monospace 10px, letter-spacing 0.25em, `writing-mode: vertical-rl` + rotate(180deg), absolute left 28px, top 50%, pointer-events none. Labels in editable content fields.
@@ -44,8 +44,8 @@
 - Single content source `src/data/content.ts`; socials keyed `instagram`/`x`/`discord`/`whatsapp`; no hard-coded text in components. Video schema `{ id, title, category, type, source, src, thumbnail, orientation, duration? }`; upload-and-paste-link workflow; `/shorts/` → `reels`. Optional `src/data/photos.ts` captions; photos sorted by filename; collages collage-01…04.
 - Reusable `<VideoPlayer />` / `<VideoLightbox />`; photos reuse lightbox design; `SafeImage` for fallbacks; framer-motion via `motion.img`.
 - Image assets under `/images/*` mostly absent; safe fallbacks — never fake/redraw logos. Verify file existence and loadability before wiring (user mandates: save/confirm new images first, then delete old files).
-- Hard rules: change only requested items; **fonts/colors (non-background) may not change; the charcoal-teal background spec is the sanctioned exception to the old background lock**; never break navigation, video playback, lightbox, keyboard control, animations. ErrorBoundary mandatory — never blank screens. Responsive correctness on every change; user verifies at 390/820/1440px.
-- Latest session: background swap **implemented** in the global stylesheet only (base, two teal glows, grain, vignette, star-field removal); layout/text/images/buttons/fonts/spacing/animations untouched. Typecheck and production build pass. Live screenshot verification at 390/820/1440px remains with the user (disclosed in workspace).
+- Hard rules: change only requested items; **fonts/colors (non-background) may not change; the new charcoal-teal background spec above is the sanctioned exception to the old background lock**; never break navigation, video playback, lightbox, keyboard control, animations. ErrorBoundary mandatory — never blank screens. Responsive correctness on every change; user verifies at 390/768/1440px; current targets 390/820/1440 for the background swap (mobile intro must remain unchanged otherwise).
+- Latest session: background replacement planned but **not yet implemented** (user was told to run it in Build mode). Old background + star dots to be removed; four fixed background layers added; layout/text/images/buttons/fonts/spacing/animations must stay untouched.
 
 ## Open questions & assumptions
 
@@ -54,4 +54,4 @@
 - `/images/me-night.png` still missing — Profil portrait renders empty until dropped into `/public/images/`.
 - `/images/icons/photoshop.png` still missing — fallback tile in use.
 - Video entries with placeholder titles/links inside brackets skipped — real links pending from user.
-- Background swap implemented; awaiting user's in-browser visual confirmation at 390/820/1440px on all 4 pages.
+- Background swap pending implementation and user visual confirmation at 390/820/1440px on all 4 pages.
