@@ -81,7 +81,7 @@ export const content = {
   },
   intro: {
     year: '',
-    label: 'CONTENT CREATOR',
+    label: 'ABOUT ME',
     kicker: 'HELLO, I AM ',
     menu: ['Experience', 'Project', 'Contact'],
     note: 'Press ↑ ↓ to navigate · Enter to select',
