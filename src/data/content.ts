@@ -95,7 +95,7 @@ export const content = {
     { id: 'contact' as Screen, label: 'Contact', mobileLabel: 'Contact', number: '03' },
   ],
   profile: {
-    hello: 'HELLO, I AM',
+    hello: 'dfghjk',
     aboutLabel: 'ABOUT ME',
     softwareLabel: 'SOFTWARE SKILLS',
     experienceLabel: 'EXPERIENCE',
