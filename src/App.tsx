@@ -198,6 +198,7 @@ function ProfileScreen({ prefersReducedMotion }: { prefersReducedMotion: boolean
             <div><p className="profile-hello">{content.profile.hello}</p><h1 className="profile-name"><span>VEDANSH</span><span>JETHWA</span></h1></div>
           </div>
           <div className="profile-portrait-glow" aria-hidden="true" />
+          <img src={content.identity.meNight} alt={content.identity.portraitAlt} className="profile-portrait-img" hidden loading="eager" decoding="async" />
           <div className="spark spark-a" /><div className="spark spark-b" /><div className="spark spark-c" />
         </div>
         <div className="profile-details">

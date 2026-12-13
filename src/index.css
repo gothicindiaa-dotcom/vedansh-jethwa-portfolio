@@ -496,15 +496,24 @@ img, video { max-width: 100%; }
     width: 100%;
   }
 
-  .profile-portrait-column,
+  .profile-portrait-column {
+    display: block;
+  }
+
   .profile-details > .about-block,
   .profile-details > .skills-block {
-    display: none;
+    display: block;
   }
 
   .profile-details {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
     width: 100%;
+  }
+
+  .profile-portrait-img[hidden] {
+    display: block !important;
   }
 
   .experience-block {
