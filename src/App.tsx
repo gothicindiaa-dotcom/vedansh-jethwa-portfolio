@@ -198,13 +198,6 @@ function ProfileScreen({ prefersReducedMotion }: { prefersReducedMotion: boolean
             <div><p className="profile-hello">{content.profile.hello}</p><h1 className="profile-name"><span>VEDANSH</span><span>JETHWA</span></h1></div>
           </div>
           <div className="profile-portrait-glow" aria-hidden="true" />
-          <img
-            src="/images/me-night.png"
-            alt="Vedansh Jethwa"
-            className="profile-portrait-img"
-            loading="eager"
-            decoding="async"
-          />
           <div className="spark spark-a" /><div className="spark spark-b" /><div className="spark spark-c" />
         </div>
         <div className="profile-details">
@@ -256,7 +249,7 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
   const [showreelPlaying, setShowreelPlaying] = useState(true);
   const [visiblePhotoCount, setVisiblePhotoCount] = useState(12);
   const filteredProjects = useMemo(() => filter === 'all' ? content.projects : content.projects.filter((project) => project.category === filter), [filter]);
-  const singleColumnProjects = filteredProjects.filter((project) => project.category === 'reels' || project.orientation === 'square');
+  const singleColumnProjects = filteredProjects.filter((project) => project.category === 'reels' || String(project.orientation) === 'square');
   const lastSingleProjectId = singleColumnProjects.length % 2 === 1 ? singleColumnProjects[singleColumnProjects.length - 1]?.id : undefined;
   const showreel = content.projects[0];
   const allItems: LightboxItem[] = [...content.projects, ...collagePhotos];
