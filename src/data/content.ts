@@ -92,7 +92,7 @@ export const content = {
   navigation: [
     { id: 'profile' as Screen, label: 'Profil', mobileLabel: 'Profil', number: '01' },
     { id: 'project' as Screen, label: 'Project', mobileLabel: 'Project', number: '02' },
-    { id: 'contact' as Screen, label: 'Contact person', mobileLabel: 'Contact', number: '03' },
+    { id: 'contact' as Screen, label: 'Contact', mobileLabel: 'Contact', number: '03' },
   ],
   profile: {
     hello: 'HELLO, I AM',
