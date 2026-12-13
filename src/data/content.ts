@@ -135,7 +135,7 @@ export const content = {
   footer: {
     projectLabel: '02 — PROJECTS',
     profileLabel: '01 — PROFILE',
-    contactLabel: '03 — CONTACT PERSON',
+    contactLabel: '03 — CONTACT',
   },
   // To add a video: 1) upload it to YouTube (unlisted) or Google Drive (anyone with the link), 2) paste the link in src, 3) set category: 'video'.
   projects: [
