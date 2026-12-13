@@ -71,7 +71,7 @@ export const content = {
     age: '',
     contactSubtitle: 'VIDEO EDITOR / CONTENT CREATOR',
     email: 'Vedanshjethwa03@gmail.com',
-    bio: 'I create trendy reels, video shoots and visually appealing content that grow audiences on Instagram and YouTube.',
+    bio: 'I'm a social media content creator and video editor with hands-on experience in Instagram and YouTube management. I create trendy reels, video shoots and visually appealing content, with a strong understanding of social media trends and audience engagement.',
     about: "Hi, I'm Vedansh. I'm a social media content creator and video editor with hands-on experience in Instagram and YouTube management. I create trendy reels, video shoots and visually appealing content, with a strong understanding of social media trends and audience engagement.",
     meNight: '/images/me-night.png',
     workspaceHero: '/images/workspace-hero-v2.png',
