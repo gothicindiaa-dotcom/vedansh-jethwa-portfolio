@@ -85,7 +85,7 @@ export const content = {
     kicker: 'Independent visual archive',
     menu: ['profile', 'Project', 'Contact'],
     note: 'Press ↑ ↓ to navigate · Enter to select',
-    title: 'PORTFOLIO',
+    title: 'VEDANSH',
     archiveLabel: 'ARCHIVE 01—25',
     scrollHint: 'Scroll to explore',
   },
