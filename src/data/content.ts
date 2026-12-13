@@ -58,7 +58,7 @@ export interface SocialProfile {
 
 export const content = {
   seo: {
-    title: 'Vedansh Jethwa — Portfolio 2025',
+    title: 'Vedansh Jethwa — vedansh 2025',
     description: 'Vedansh Jethwa — social media content creator and video editor in New Delhi, India.',
   },
   identity: {
@@ -83,7 +83,7 @@ export const content = {
     year: '2025',
     label: 'CONTENT CREATOR',
     kicker: 'Independent visual archive',
-    menu: ['Portfolio', 'Project', 'Contact'],
+    menu: ['profile', 'Project', 'Contact'],
     note: 'Press ↑ ↓ to navigate · Enter to select',
     title: 'PORTFOLIO',
     archiveLabel: 'ARCHIVE 01—25',
