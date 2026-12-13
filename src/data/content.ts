@@ -90,9 +90,9 @@ export const content = {
     scrollHint: 'visual artist',
   },
   navigation: [
-    { id: 'profile' as Screen, label: 'Experience', mobileLabel: 'Profil', number: '01' },
-    { id: 'project' as Screen, label: 'Project', mobileLabel: 'Project', number: '02' },
-    { id: 'contact' as Screen, label: 'Contact', mobileLabel: 'Contact', number: '03' },
+    { id: 'profile' as Screen, label: 'Experience', mobileLabel: 'Profil', number: },
+    { id: 'project' as Screen, label: 'Project', mobileLabel: 'Project', number: },
+    { id: 'contact' as Screen, label: 'Contact', mobileLabel: 'Contact', number: },
   ],
   profile: {
     hello: 'HELLO, I AM',
