@@ -87,6 +87,7 @@ export const content = {
     menu: ['Experience', 'Project', 'Contact'],
     note: 'Press ↑ ↓ to navigate · Enter to select',
     title: 'VEDANSH',
+    archiveLabel: 'INDEPENDENT VISUAL ARCHIVE',
     scrollHint: 'visual artist',
   },
   navigation: [
