@@ -80,7 +80,7 @@ export const content = {
     footer: '© 2025 Vedansh Jethwa',
   },
   intro: {
-    year: '2025',
+    year: 'JETHWA',
     label: 'CONTENT CREATOR',
     kicker: 'HELLO, I AM ',
     menu: ['profile', 'Project', 'Contact'],
