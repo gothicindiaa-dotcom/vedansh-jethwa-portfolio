@@ -249,7 +249,7 @@ export const content = {
       category: 'reels',
       type: 'video',
       source: 'local',
-      src: '/videos/reel-05.mp4',
+      src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797344536/IMG_9964.mov',
       thumbnail: 'https://images.pexels.com/photos/15119172/pexels-photo-15119172.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
       alt: 'Placeholder reel thumbnail — couple filmed in a cozy studio',
       client: 'Portfolio',
