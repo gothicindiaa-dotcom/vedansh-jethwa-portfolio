@@ -9,6 +9,7 @@ interface VideoPlayerProps {
   showControls?: boolean;
   tapToToggle?: boolean;
   fit?: 'cover' | 'contain';
+  preload?: 'auto' | 'metadata';
   className?: string;
 }
 
@@ -32,7 +33,7 @@ function formatTime(seconds: number): string {
   return `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
-export function VideoPlayer({ project, autoPlay = false, muted = true, showControls = true, tapToToggle = false, fit = 'cover', className = '' }: VideoPlayerProps) {
+export function VideoPlayer({ project, autoPlay = false, muted = true, showControls = true, tapToToggle = false, fit = 'cover', preload = 'auto', className = '' }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const progressBarRef = useRef<HTMLInputElement>(null);
   const timeLabelRef = useRef<HTMLSpanElement>(null);
@@ -128,7 +129,7 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
         autoPlay={autoPlay}
         loop
         playsInline
-        preload="auto"
+        preload={preload}
         onTimeUpdate={handleProgress}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
