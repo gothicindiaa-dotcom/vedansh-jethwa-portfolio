@@ -235,7 +235,7 @@ export const content = {
       category: 'reels',
       type: 'video',
       source: 'local',
-      src: '/videos/reel-04.mp4',
+      src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797343914/IMG_9972.mov',
       thumbnail: 'https://images.pexels.com/photos/7715610/pexels-photo-7715610.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
       alt: 'Placeholder reel thumbnail — concert filming with vibrant lights',
       client: 'Portfolio',
