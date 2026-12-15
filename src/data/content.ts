@@ -216,7 +216,7 @@ export const content = {
       type: 'video',
       source: 'url',
       src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-      thumbnail: 'https://images.pexels.com/photos/8088386/pexels-photo-8088386.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797318590/Screenshot_128.png',
       alt: 'Behind-the-scenes shoot with lighting and camera setup',
       client: 'BN Samachar',
       orientation: 'landscape',
