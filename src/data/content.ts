@@ -227,7 +227,7 @@ export const content = {
   social: [
     { platform: 'instagram', name: 'Instagram', handle: '@rukute.111', url: 'https://www.instagram.com/rukute.111/' },
     { platform: 'x', name: 'X', handle: '@vedansh574', url: 'https://x.com/vedansh574' },
-    { platform: 'discord', name: 'Discord', handle: 'Join my Discord server', url: 'https://discord.gg/wvVwnppK' },
+    { platform: 'discord', name: 'Discord', handle: 'Join my Discord server', url: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797318590/Screenshot_128.png' },
     { platform: 'whatsapp', name: 'WhatsApp', handle: 'Chat on WhatsApp', url: 'https://wa.me/message/BUTFJRRCJNF6N1' },
   ] satisfies SocialProfile[],
   contact: {
