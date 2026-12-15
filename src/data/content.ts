@@ -221,7 +221,7 @@ export const content = {
       category: 'reels',
       type: 'video',
       source: 'local',
-      src: '/videos/reel-03.mp4',
+      src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320904/Untitled_design.mp4',
       thumbnail: 'https://images.pexels.com/photos/8799978/pexels-photo-8799978.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
       alt: 'Placeholder reel thumbnail — camera setup on set',
       client: 'Portfolio',
