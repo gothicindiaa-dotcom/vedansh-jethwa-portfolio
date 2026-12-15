@@ -277,7 +277,7 @@ export const content = {
       category: 'reels',
       type: 'video',
       source: 'local',
-      src: '/videos/reel-07.mp4',
+      src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797356142/IMG_9508.mp4',
       thumbnail: 'https://images.pexels.com/photos/14613044/pexels-photo-14613044.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
       alt: 'Placeholder reel thumbnail — creator with a gimbal at a night event',
       client: 'Portfolio',
