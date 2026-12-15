@@ -173,7 +173,7 @@ export const content = {
       category: 'reels',
       type: 'video',
       source: 'local',
-      src: '/videos/freelance-reels.mp4',
+      src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320911/Untitled_design_2.mp4',
       thumbnail: 'https://images.pexels.com/photos/7676399/pexels-photo-7676399.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
       alt: 'Creator filming content in a trendy studio with neon lights',
       client: 'Freelance',
