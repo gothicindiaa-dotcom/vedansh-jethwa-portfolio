@@ -159,7 +159,7 @@ export const content = {
       category: 'reels',
       type: 'video',
       source: 'local',
-      src: '/videos/ananth-shri-reels.mp4',
+      src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320914/Untitled_design_1.mp4',
       thumbnail: 'https://images.pexels.com/photos/7676435/pexels-photo-7676435.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
       alt: 'Creator adjusting a phone on a tripod while recording a reel',
       client: 'Ananta Shri',
