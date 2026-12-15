@@ -269,7 +269,38 @@ function SkillChip({ skill }: { skill: Skill }) {
   );
 }
 
+function useIsLargeScreen() {
+  const [isLarge, setIsLarge] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 640px)').matches);
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 640px)');
+    const update = () => setIsLarge(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  return isLarge;
+}
+
 function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: LightboxItem, items: LightboxItem[]) => void; prefersReducedMotion: boolean }) {
+  type MosaicWork = { id: string; type: 'reel' | 'video'; title: string; category: string; thumbnail: string; videoUrl: string; duration?: string };
+  // Edit videos/thumbnails in `content.projects` above; this array mirrors them for the mosaic.
+  const works: MosaicWork[] = content.projects.map((project) => ({
+    id: project.id,
+    type: project.category === 'reels' ? 'reel' as const : 'video' as const,
+    title: project.title,
+    category: `${project.category.toUpperCase()} · ${project.year}`,
+    thumbnail: project.thumbnail,
+    videoUrl: project.src,
+    duration: 'duration' in project && typeof project.duration === 'string' ? project.duration : undefined,
+  }));
+  const reels = works.filter((work) => work.type === 'reel');
+  const videos = works.filter((work) => work.type === 'video');
+  const mosaicRows: MosaicWork[][] = [
+    [videos[0], reels[0], reels[1]],
+    [reels[2], videos[1], reels[3]],
+    [reels[4], reels[5], reels[6], videos[2]],
+  ].map((row) => row.filter((work): work is MosaicWork => Boolean(work)));
+
+  const isLargeScreen = useIsLargeScreen();
   const [filter, setFilter] = useState<FilterValue>('all');
   const [showreelPlaying, setShowreelPlaying] = useState(true);
   const [visiblePhotoCount, setVisiblePhotoCount] = useState(12);
@@ -279,7 +310,7 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
   const singleColumnProjects = filteredProjects.filter((project) => project.category === 'reels' || String(project.orientation) === 'square');
   const lastSingleProjectId = singleColumnProjects.length % 2 === 1 ? singleColumnProjects[singleColumnProjects.length - 1]?.id : undefined;
   const allItems: LightboxItem[] = [...content.projects, ...collagePhotos];
-  const currentCount = filter === 'all' ? allItems.length : filter === 'photo' ? individualPhotos.length : filteredProjects.length;
+  const currentCount = filter === 'photo' ? individualPhotos.length : filteredProjects.length;
 
   useEffect(() => {
     setVisiblePhotoCount(12);
@@ -316,11 +347,23 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
         <div className="showreel-copy"><span className="showreel-tag"><span className="live-dot" /> {content.project.showreelLabel}</span><p>{content.project.showreelFirstLine}<br /><em>{content.project.showreelSecondLine}</em></p><span className="showreel-time">{content.project.showreelTime}</span></div>
         <div className="showreel-player" ref={showreelPlayerRef}><VideoPlayer project={showreelProject} autoPlay={showreelPlaying} muted showControls fit="contain" /><button type="button" className="showreel-play glass" aria-label={showreelPlaying ? 'Pause showreel' : 'Play showreel'} onClick={() => setShowreelPlaying((value) => !value)}>{showreelPlaying ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}</button><span className="showreel-serial">{content.project.showreelSerial}</span></div>
       </div>
-      <div className="project-toolbar"><div className="filter-list" role="tablist" aria-label="Filter projects">{content.project.filters.map((item) => <button key={item} role="tab" aria-selected={filter === item} type="button" className={`filter-chip glass ${filter === item ? 'active' : ''}`} onClick={() => setFilter(item)}>{item.toUpperCase()}</button>)}</div><span className="project-count">{String(currentCount).padStart(2, '0')} works / {content.intro.year}</span></div>
+      <div className="project-toolbar"><div className="filter-list" role="tablist" aria-label="Filter projects">{content.project.filters.map((item) => <button key={item} role="tab" aria-selected={filter === item} type="button" className={`filter-chip glass ${filter === item ? 'active' : ''}`} onClick={() => setFilter(item)}>{item.toUpperCase()}</button>)}</div><span className="project-count">{filter === 'all' ? `${String(works.length).padStart(2, '0')} WORKS / ${content.intro.year || '2025'}` : `${String(currentCount).padStart(2, '0')} works / ${content.intro.year}`}</span></div>
       {filter === 'photo' ? (
         <PhotographyGallery photos={individualPhotos} collages={collagePhotos} visibleCount={visiblePhotoCount} onLoadMore={() => setVisiblePhotoCount((count) => count + 12)} onSelect={selectPhoto} />
+      ) : isLargeScreen && filter === 'all' ? (
+        <div className="mosaic">
+          {mosaicRows.map((row, rowIndex) => (
+            <div className="mosaic-row" key={`mosaic-row-${rowIndex}`}>
+              {row.map((work, index) => {
+                const project = content.projects.find((entry) => entry.id === work.id);
+                if (!project) return null;
+                return <ProjectCard key={work.id} project={project} index={index} spanLastSingle={false} onSelect={selectProject} className={`mosaic-tile ${work.type}-tile`} />;
+              })}
+            </div>
+          ))}
+        </div>
       ) : (
-        <div className="project-grid">
+        <div className={`project-grid ${filter === 'reels' ? 'grid-reels' : ''} ${filter === 'video' ? 'grid-video' : ''}`}>
           {filteredProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} spanLastSingle={project.id === lastSingleProjectId} onSelect={selectProject} />)}
           {filter === 'all' && collagePhotos.map((photo) => <PhotoCollageCard key={photo.id} photo={photo} variant="all" onSelect={selectPhoto} />)}
           {filter === 'all' && <ViewAllPhotosCard count={individualPhotos.length} onClick={() => setFilter('photo')} />}
@@ -331,9 +374,9 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
   );
 }
 
-function ProjectCard({ project, index, spanLastSingle, onSelect }: { project: Project; index: number; spanLastSingle: boolean; onSelect: (project: Project) => void }) {
+function ProjectCard({ project, index, spanLastSingle, onSelect, className = '' }: { project: Project; index: number; spanLastSingle: boolean; onSelect: (project: Project) => void; className?: string }) {
   return (
-    <motion.button type="button" className={`project-card card-${project.orientation} card-${project.category} ${spanLastSingle ? 'card-last-single' : ''}`} onClick={() => onSelect(project)} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: index * 0.05 }}>
+    <motion.button type="button" className={`project-card card-${project.orientation} card-${project.category} ${spanLastSingle ? 'card-last-single' : ''} ${className}`} onClick={() => onSelect(project)} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: index * 0.05 }}>
       <SafeImage src={project.thumbnail} alt={project.alt} loading="lazy" />
       {project.duration && <span className="duration-badge glass">{project.duration}</span>}
       <div className="card-overlay"><div className="card-label glass"><span className="card-category">{project.category.toUpperCase()} · {project.year}</span><h2>{project.title}</h2></div>{project.type === 'video' && <span className={`play-mark glass ${project.category === 'video' ? 'play-mark-centered' : ''}`}><Play size={14} fill="currentColor" /></span>}</div>
