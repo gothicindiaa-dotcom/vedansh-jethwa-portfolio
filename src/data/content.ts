@@ -187,7 +187,7 @@ export const content = {
       category: 'video',
       type: 'video',
       source: 'local',
-      src: '/videos/ambrosia-botanical.mp4',
+      src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320914/Untitled_design_3.mp4',
       thumbnail: 'https://images.pexels.com/photos/10563275/pexels-photo-10563275.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
       alt: 'Film crew capturing culinary content in a modern kitchen',
       client: 'Ambrosia Botanical',
