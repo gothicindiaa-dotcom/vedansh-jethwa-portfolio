@@ -137,7 +137,7 @@ export const content = {
     profileLabel: '01 — PROFILE',
     contactLabel: '03 — CONTACT',
   },
-  // To add a video: 1) upload it to YouTube (unlisted) or Google Drive (anyone with the link), 2) paste the link in src, 3) set category: 'video'.
+  // To add a video: 1) upload it to Cloudinary, 2) paste the .mp4 link in video and the .jpg link in thumbnail, 3) set category to 'reels' (portrait) or 'video' (landscape).
   projects: [
     {
       id: 'venzo-reels',
