@@ -192,7 +192,7 @@ export const content = {
       category: 'video',
       type: 'video',
       source: 'local',
-      src: '/videos/unspoken-youtube.mp4',
+      src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320904/Untitled_design.mp4',
       thumbnail: 'https://images.pexels.com/photos/8799984/pexels-photo-8799984.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
       alt: 'Camera crew filming a YouTube episode indoors',
       client: 'Unspoken by Ananya & Meera',
