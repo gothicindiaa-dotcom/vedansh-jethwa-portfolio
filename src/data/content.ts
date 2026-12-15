@@ -133,7 +133,7 @@ export const content = {
     footerNote: 'Click any frame to enter.',
   },
   showreel: {
-    video: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320904/Untitled_design.mp4',
+    video: '/videos/reel-04.mp4',
     thumbnail: 'https://images.pexels.com/photos/7676480/pexels-photo-7676480.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     title: 'SHOWREEL 2025',
   },
