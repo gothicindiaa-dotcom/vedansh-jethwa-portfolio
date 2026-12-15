@@ -8,6 +8,7 @@ interface VideoPlayerProps {
   muted?: boolean;
   showControls?: boolean;
   tapToToggle?: boolean;
+  fit?: 'cover' | 'contain';
   className?: string;
 }
 
@@ -31,14 +32,35 @@ function formatTime(seconds: number): string {
   return `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
-export function VideoPlayer({ project, autoPlay = false, muted = true, showControls = true, tapToToggle = false, className = '' }: VideoPlayerProps) {
+export function VideoPlayer({ project, autoPlay = false, muted = true, showControls = true, tapToToggle = false, fit = 'cover', className = '' }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const progressBarRef = useRef<HTMLInputElement>(null);
+  const timeLabelRef = useRef<HTMLSpanElement>(null);
+  const rafRef = useRef(0);
+  const lastTickRef = useRef(0);
   const [isPlaying, setIsPlaying] = useState(autoPlay);
   const [isMuted, setIsMuted] = useState(muted);
-  const [progress, setProgress] = useState(0);
-  const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const embedUrl = getEmbedUrl(project);
+
+  useEffect(() => {
+    if (!videoRef.current) return;
+    const video = videoRef.current;
+    const tick = (time: number) => {
+      if (time - lastTickRef.current >= 250) {
+        lastTickRef.current = time;
+        if (progressBarRef.current && video.duration) {
+          progressBarRef.current.value = String((video.currentTime / video.duration) * 100);
+        }
+        if (timeLabelRef.current && video.duration) {
+          timeLabelRef.current.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+        }
+      }
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, []);
 
   useEffect(() => {
     if (videoRef.current) {
@@ -68,17 +90,12 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
 
   const handleProgress = () => {
     if (!videoRef.current) return;
-    if (videoRef.current.duration) {
-      setProgress((videoRef.current.currentTime / videoRef.current.duration) * 100);
-      setDuration(videoRef.current.duration);
-      setCurrentTime(videoRef.current.currentTime);
-    }
+    if (videoRef.current.duration) setDuration(videoRef.current.duration);
   };
 
   const seek = (event: ChangeEvent<HTMLInputElement>) => {
     if (videoRef.current && videoRef.current.duration) {
       videoRef.current.currentTime = (Number(event.target.value) / 100) * videoRef.current.duration;
-      setProgress(Number(event.target.value));
     }
   };
 
@@ -111,16 +128,16 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
         autoPlay={autoPlay}
         loop
         playsInline
-        preload="metadata"
+        preload="auto"
         onTimeUpdate={handleProgress}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
-        className="absolute inset-0 h-full w-full object-cover"
+        className={`absolute inset-0 h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
       />
       <div className="video-vignette" />
       {showControls && (
         <div className="video-controls absolute inset-x-0 bottom-0 z-10 px-4 pb-4 pt-12">
-          <input aria-label="Video progress" type="range" min="0" max="100" value={progress} onChange={seek} className="video-range mb-3 w-full" />
+          <input ref={progressBarRef} aria-label="Video progress" type="range" min="0" max="100" defaultValue="0" onChange={seek} className="video-range mb-3 w-full" />
           <div className="flex items-center gap-3 text-white">
             <button type="button" aria-label={isPlaying ? 'Pause video' : 'Play video'} onClick={togglePlayback} className="control-button glass">
               {isPlaying ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
@@ -128,8 +145,8 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
             <button type="button" aria-label={isMuted ? 'Unmute video' : 'Mute video'} onClick={() => setIsMuted((value) => !value)} className="control-button glass">
               {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
             </button>
-            <span className="video-time">{formatTime(currentTime)} / {formatTime(duration)}</span>
-            <span className="ml-auto text-[10px] uppercase tracking-[0.25em] text-white/60">{project.title}</span>
+            <span ref={timeLabelRef} className="video-time">00:00 / {formatTime(duration)}</span>
+            <span className="video-title ml-auto text-[10px] uppercase tracking-[0.25em] text-white/60">{project.title}</span>
             <button type="button" aria-label="Fullscreen video" onClick={toggleFullscreen} className="control-button glass">
               <Maximize2 size={15} />
             </button>

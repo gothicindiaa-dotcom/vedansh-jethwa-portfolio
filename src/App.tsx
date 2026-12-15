@@ -13,7 +13,7 @@ import {
   UserRound,
 } from 'lucide-react';
 import { FaDiscord, FaInstagram, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
-import { type FormEvent, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { type FormEvent, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SafeImage } from '@/components/SafeImage';
 import { VideoLightbox } from '@/components/VideoLightbox';
 import { VideoPlayer } from '@/components/VideoPlayer';
@@ -33,6 +33,21 @@ const pageTransition = {
 };
 
 const menuTargets: Screen[] = ['profile', 'project', 'contact'];
+
+const showreelProject: Project = {
+  id: 'showreel',
+  title: content.showreel.title,
+  category: 'video',
+  type: 'video',
+  source: 'local',
+  src: content.showreel.video,
+  thumbnail: content.showreel.thumbnail,
+  alt: content.showreel.title,
+  client: content.identity.name,
+  orientation: 'landscape',
+  year: '2025',
+  description: content.showreel.title,
+};
 
 const socialLinks: Array<{ platform: SocialPlatform; name: string; href: string }> = [
   { platform: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/rukute.111/' },
@@ -258,16 +273,38 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
   const [filter, setFilter] = useState<FilterValue>('all');
   const [showreelPlaying, setShowreelPlaying] = useState(true);
   const [visiblePhotoCount, setVisiblePhotoCount] = useState(12);
+  const showreelPlayerRef = useRef<HTMLDivElement>(null);
+  const showreelWasPlayingRef = useRef(false);
   const filteredProjects = useMemo(() => filter === 'all' ? content.projects : content.projects.filter((project) => project.category === filter), [filter]);
   const singleColumnProjects = filteredProjects.filter((project) => project.category === 'reels' || String(project.orientation) === 'square');
   const lastSingleProjectId = singleColumnProjects.length % 2 === 1 ? singleColumnProjects[singleColumnProjects.length - 1]?.id : undefined;
-  const showreel = content.projects[0];
   const allItems: LightboxItem[] = [...content.projects, ...collagePhotos];
   const currentCount = filter === 'all' ? allItems.length : filter === 'photo' ? individualPhotos.length : filteredProjects.length;
 
   useEffect(() => {
     setVisiblePhotoCount(12);
   }, [filter]);
+
+  useEffect(() => {
+    const handleLightboxOpen = () => {
+      if (showreelPlaying) {
+        showreelWasPlayingRef.current = true;
+        setShowreelPlaying(false);
+      }
+    };
+    const handleLightboxClose = () => {
+      if (!showreelWasPlayingRef.current) return;
+      showreelWasPlayingRef.current = false;
+      const bounds = showreelPlayerRef.current?.getBoundingClientRect();
+      if (bounds && bounds.top < window.innerHeight && bounds.bottom > 0) setShowreelPlaying(true);
+    };
+    window.addEventListener('portfolio-lightbox-open', handleLightboxOpen);
+    window.addEventListener('portfolio-lightbox-close', handleLightboxClose);
+    return () => {
+      window.removeEventListener('portfolio-lightbox-open', handleLightboxOpen);
+      window.removeEventListener('portfolio-lightbox-close', handleLightboxClose);
+    };
+  }, [showreelPlaying]);
 
   const selectProject = (project: Project) => onSelect(project, filter === 'all' ? allItems : filteredProjects);
   const selectPhoto = (photo: PhotoAsset) => onSelect(photo, photography);
@@ -277,7 +314,7 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
       <div className="page-heading project-heading"><div><p className="section-kicker">{content.project.eyebrow}</p><h1 className="page-title">{content.project.title}</h1></div></div>
       <div className="showreel-wrap">
         <div className="showreel-copy"><span className="showreel-tag"><span className="live-dot" /> {content.project.showreelLabel}</span><p>{content.project.showreelFirstLine}<br /><em>{content.project.showreelSecondLine}</em></p><span className="showreel-time">{content.project.showreelTime}</span></div>
-        <div className="showreel-player"><VideoPlayer project={showreel} autoPlay={showreelPlaying} muted showControls /><button type="button" className="showreel-play glass" aria-label={showreelPlaying ? 'Pause showreel' : 'Play showreel'} onClick={() => setShowreelPlaying((value) => !value)}>{showreelPlaying ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}</button><span className="showreel-serial">{content.project.showreelSerial}</span></div>
+        <div className="showreel-player" ref={showreelPlayerRef}><VideoPlayer project={showreelProject} autoPlay={showreelPlaying} muted showControls fit="contain" /><button type="button" className="showreel-play glass" aria-label={showreelPlaying ? 'Pause showreel' : 'Play showreel'} onClick={() => setShowreelPlaying((value) => !value)}>{showreelPlaying ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}</button><span className="showreel-serial">{content.project.showreelSerial}</span></div>
       </div>
       <div className="project-toolbar"><div className="filter-list" role="tablist" aria-label="Filter projects">{content.project.filters.map((item) => <button key={item} role="tab" aria-selected={filter === item} type="button" className={`filter-chip glass ${filter === item ? 'active' : ''}`} onClick={() => setFilter(item)}>{item.toUpperCase()}</button>)}</div><span className="project-count">{String(currentCount).padStart(2, '0')} works / {content.intro.year}</span></div>
       {filter === 'photo' ? (

@@ -38,6 +38,18 @@ export function VideoLightbox({ item, items, onClose, onChange }: VideoLightboxP
     setZoom(1);
     setPan({ x: 0, y: 0 });
     setPhotoFailed(false);
+    document.documentElement.classList.add('lightbox-open');
+    window.dispatchEvent(new Event('portfolio-lightbox-open'));
+    return () => {
+      document.documentElement.classList.remove('lightbox-open');
+      window.dispatchEvent(new Event('portfolio-lightbox-close'));
+    };
+  }, [item]);
+
+  useEffect(() => {
+    if (!item || isPhotoItem(item) || item.type !== 'video') return;
+    const videos = document.querySelectorAll('video');
+    videos.forEach((video) => { if (!video.paused) video.pause(); });
   }, [item]);
 
   useEffect(() => {
@@ -176,7 +188,7 @@ export function VideoLightbox({ item, items, onClose, onChange }: VideoLightboxP
                 </div>
               )
             ) : (
-              item.type === 'video' ? <VideoPlayer project={item} autoPlay muted showControls tapToToggle /> : <SafeImage src={item.src} fallbackSrc={item.thumbnail} alt={item.alt} className="lightbox-image" />
+              item.type === 'video' ? <VideoPlayer project={item} autoPlay muted showControls tapToToggle fit="contain" /> : <SafeImage src={item.src} fallbackSrc={item.thumbnail} alt={item.alt} className="lightbox-image" />
             )}
           </div>
           <div className="lightbox-info">
