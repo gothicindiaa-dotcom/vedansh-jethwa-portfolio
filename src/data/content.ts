@@ -238,7 +238,7 @@ export const content = {
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797343914/IMG_9972.mov',
       thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797404437/Screenshot_138.png',
       alt: 'Placeholder reel thumbnail — concert filming with vibrant lights',
-      client: '',
+      client: 'Portfolio',
       orientation: 'portrait',
       year: '2025',
       description: 'Placeholder reel — replace video and thumbnail with my own.',
