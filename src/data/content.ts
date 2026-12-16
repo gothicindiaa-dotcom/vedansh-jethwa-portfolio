@@ -127,7 +127,7 @@ export const content = {
     showreelFirstLine: 'PERSONAL INTRO ',
     showreelSecondLine: ' DUCTION VIDEO',
     showreelLabel: 'Overall video',
-    showreelTime: '01:24 — 02:25',
+    showreelTime: '00:20 — 00:25',
     showreelSerial: 'VJ / 001',
     filters: ['all', 'reels', 'video', 'photo'] as const,
     footerNote: 'Click any frame to enter.',
