@@ -173,7 +173,7 @@ export const content = {
       description: 'Trendy Instagram reels as per client needs and current trends.',
     },
     {
-      id: 'ambrosia-botanical',
+      id: 'Real Estate ai video,
       title: 'Real Estate ai video',
       category: 'video',
       type: 'video',
