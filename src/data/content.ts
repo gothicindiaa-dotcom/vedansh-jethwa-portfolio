@@ -174,7 +174,7 @@ export const content = {
     },
     {
       id: 'ambrosia-botanical',
-      title: 'Event Coverage',
+      title: 'Ambrosia Botanical',
       category: 'video',
       type: 'video',
       source: 'local',
