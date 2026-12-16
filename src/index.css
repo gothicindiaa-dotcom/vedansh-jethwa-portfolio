@@ -867,35 +867,3 @@ img, video { max-width: 100%; }
   .video-fs-fallback video { object-fit: contain !important; }
   .video-fs-close { position: absolute; z-index: 20; top: calc(12px + env(safe-area-inset-top)); right: 12px; display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: rgba(0,0,0,.6); color: white; }
 }
-/* Phone fix: reels in lightbox */
-@media (max-width: 899px) {
-  .lightbox-content.lightbox-portrait .lightbox-media {
-    display: flex !important;
-    justify-content: center !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    flex: none !important;
-  }
-  .lightbox-content.lightbox-portrait .lightbox-media .video-frame {
-    --reel-h: min(62svh, calc((100vw - 48px) * 16 / 9));
-    position: relative !important;
-    display: block !important;
-    flex: none !important;
-    height: var(--reel-h) !important;
-    width: calc(var(--reel-h) * 9 / 16) !important;
-    max-width: 100% !important;
-    max-height: none !important;
-    aspect-ratio: auto !important;
-    background: #000 !important;
-    border-radius: 20px;
-    overflow: hidden;
-  }
-  .lightbox-content.lightbox-portrait .lightbox-media .video-frame video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-}
