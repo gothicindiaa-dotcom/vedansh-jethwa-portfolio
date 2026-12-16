@@ -1,4 +1,4 @@
-import { Maximize2, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { Maximize2, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { type ChangeEvent, type MouseEvent, useEffect, useRef, useState } from 'react';
 import type { Project } from '@/data/content';
 
@@ -36,6 +36,7 @@ function formatTime(seconds: number): string {
 
 export function VideoPlayer({ project, autoPlay = false, muted = true, showControls = true, tapToToggle = false, fit = 'cover', preload = 'auto', reportRatio, className = '' }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLInputElement>(null);
   const timeLabelRef = useRef<HTMLSpanElement>(null);
   const rafRef = useRef(0);
@@ -45,6 +46,7 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
   const [duration, setDuration] = useState(0);
   const [playRejected, setPlayRejected] = useState(false);
   const [videoBroken, setVideoBroken] = useState(false);
+  const [fallbackFullscreen, setFallbackFullscreen] = useState(false);
   const embedUrl = getEmbedUrl(project);
 
   useEffect(() => {
@@ -92,7 +94,10 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
   };
 
   const handleSurfaceClick = (event: MouseEvent<HTMLDivElement>) => {
-    if (tapToToggle && event.target === videoRef.current) attemptPlay();
+    if (tapToToggle && event.target === videoRef.current) {
+      if (videoRef.current?.paused) attemptPlay();
+      else videoRef.current?.pause();
+    }
   };
 
   const attemptPlay = () => {
@@ -127,7 +132,27 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
   };
 
   const toggleFullscreen = () => {
-    if (videoRef.current?.requestFullscreen) void videoRef.current.requestFullscreen();
+    const frame = frameRef.current;
+    if (document.fullscreenElement) {
+      void document.exitFullscreen();
+      return;
+    }
+    if (frame?.requestFullscreen) {
+      frame.requestFullscreen().catch(() => setFallbackFullscreen(true));
+      return;
+    }
+    const webkitFrame = frame as (HTMLDivElement & { webkitRequestFullscreen?: () => void }) | null;
+    if (typeof webkitFrame?.webkitRequestFullscreen === 'function') {
+      webkitFrame.webkitRequestFullscreen();
+      return;
+    }
+    type WebkitVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+    const webkitVideo = videoRef.current as WebkitVideo | null;
+    if (typeof webkitVideo?.webkitEnterFullscreen === 'function') {
+      webkitVideo.webkitEnterFullscreen();
+      return;
+    }
+    setFallbackFullscreen(true);
   };
 
   if (embedUrl) {
@@ -149,7 +174,7 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
       <div className={`video-frame ${className}`}>
         <div className="video-unsupported">
           <img src={project.thumbnail} alt="" />
-          <span>This video format is not supported on this device</span>
+          <span>Video unavailable</span>
           <a href={project.src} target="_blank" rel="noreferrer">Open video in a new tab</a>
         </div>
       </div>
@@ -157,7 +182,11 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
   }
 
   return (
-    <div className={`video-frame group ${className}`} onClick={handleSurfaceClick}>
+    <div
+      ref={frameRef}
+      className={`video-frame group ${className} ${fallbackFullscreen ? 'video-fs-fallback' : ''}`}
+      onClick={handleSurfaceClick}
+    >
       <video
         ref={videoRef}
         poster={project.thumbnail}
@@ -180,6 +209,11 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
           <Play size={26} fill="currentColor" />
         </button>
       )}
+      {fallbackFullscreen && (
+        <button type="button" aria-label="Exit fullscreen" className="video-fs-close" onClick={() => setFallbackFullscreen(false)}>
+          <X size={22} />
+        </button>
+      )}
       {showControls && (
         <div className="video-controls absolute inset-x-0 bottom-0 z-10 px-4 pb-4 pt-12">
           <input ref={progressBarRef} aria-label="Video progress" type="range" min="0" max="100" defaultValue="0" onChange={seek} className="video-range mb-3 w-full" />
@@ -192,7 +226,7 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
             </button>
             <span ref={timeLabelRef} className="video-time">00:00 / {formatTime(duration)}</span>
             <span className="video-title ml-auto text-[10px] uppercase tracking-[0.25em] text-white/60">{project.title}</span>
-            <button type="button" aria-label="Fullscreen video" onClick={toggleFullscreen} className="control-button glass">
+            <button type="button" aria-label="Fullscreen video" onClick={toggleFullscreen} className="control-button control-fullscreen glass">
               <Maximize2 size={15} />
             </button>
           </div>
