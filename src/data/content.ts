@@ -174,7 +174,7 @@ export const content = {
     },
     {
       id: 'ambrosia-botanical',
-      title: 'Podcast Intro Video',
+      title: 'Ambrosia Botanical',
       category: 'video',
       type: 'video',
       source: 'local',
