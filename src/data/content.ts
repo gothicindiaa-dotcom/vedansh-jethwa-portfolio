@@ -264,7 +264,7 @@ export const content = {
       type: 'video',
       source: 'local',
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797356123/IMG_6324.mp4',
-      thumbnail: 'https://images.pexels.com/photos/20259260/pexels-photo-20259260.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403791/IMG_9991.jpg',
       alt: 'Placeholder reel thumbnail — videographer filming an event',
       client: 'Portfolio',
       orientation: 'portrait',
