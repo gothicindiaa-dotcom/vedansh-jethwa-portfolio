@@ -167,7 +167,7 @@ export const content = {
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320911/Untitled_design_2.mp4',
       thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403791/IMG_9995.jpg',
       alt: 'Creator filming content in a trendy studio with neon lights',
-      client: 'Freelance',
+      client: 'Portfolio',
       orientation: 'portrait',
       year: '2025',
       description: 'Trendy Instagram reels as per client needs and current trends.',
