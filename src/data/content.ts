@@ -202,7 +202,7 @@ export const content = {
     },
     {
       id: 'bn-samachar',
-      title: 'BN Samachar',
+      title: 'Podcast Intro Video',
       category: 'video',
       type: 'video',
       source: 'url',
