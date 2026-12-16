@@ -272,8 +272,8 @@ export const content = {
       description: 'Placeholder reel — replace video and thumbnail with my own.',
     },
     {
-      id: 'reel-placeholder-5',
-      title: 'Reel 07',
+      id: 'Wash4you',
+      title: 'Motion Graphics',
       category: 'reels',
       type: 'video',
       source: 'local',
