@@ -253,7 +253,7 @@ export const content = {
       thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403791/IMG_9986.jpg',
       alt: 'Placeholder reel thumbnail — couple filmed in a cozy studio',
       client: 'IPS officer',
-      orientation: 'portrait',
+      orientation: 'Shoot + Edit',
       year: '2025',
       description: 'Placeholder reel — replace video and thumbnail with my own.',
     },
