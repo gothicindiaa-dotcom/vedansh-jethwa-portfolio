@@ -269,7 +269,7 @@ export const content = {
       client: 'BN Samachar',
       orientation: 'portrait',
       year: '2026',
-      description: 'Placeholder reel — replace video and thumbnail with my own.',
+      description: 'Video editing and social-first news content for BN Samachar.',
     },
     {
       id: 'Wash4you',
