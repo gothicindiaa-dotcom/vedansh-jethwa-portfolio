@@ -209,11 +209,6 @@ export function VideoLightbox({ item, items, onClose, onChange }: VideoLightboxP
                 {item.link && !item.link.includes('[') && <a className="chip glass lightbox-link" href={item.link} target="_blank" rel="noreferrer">View original <ExternalLink size={13} /></a>}
               </>
             )}
-            <div className="lightbox-nav">
-              <button type="button" aria-label="Previous item" onClick={() => onChange(previous)} className="icon-button glass"><ArrowLeft size={17} /></button>
-              <button type="button" aria-label="Next item" onClick={() => onChange(next)} className="icon-button glass"><ArrowRight size={17} /></button>
-              <span className="lightbox-counter">{counter}</span>
-            </div>
           </div>
         </motion.div>
       </motion.div>}
