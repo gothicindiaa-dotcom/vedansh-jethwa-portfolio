@@ -13,7 +13,7 @@ import {
   UserRound,
 } from 'lucide-react';
 import { FaDiscord, FaInstagram, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
-import { type FormEvent, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { type FormEvent, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SafeImage } from '@/components/SafeImage';
 import { VideoLightbox } from '@/components/VideoLightbox';
 import { VideoPlayer } from '@/components/VideoPlayer';
@@ -303,8 +303,6 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
   const isLargeScreen = useIsLargeScreen();
   const [filter, setFilter] = useState<FilterValue>('all');
   const [showreelPlaying, setShowreelPlaying] = useState(true);
-  const [showreelRatio, setShowreelRatio] = useState(16 / 9);
-  const [showreelLandscape, setShowreelLandscape] = useState(true);
   const [visiblePhotoCount, setVisiblePhotoCount] = useState(12);
   const [hoverPreviewId, setHoverPreviewId] = useState<string | null>(null);
   const showreelPlayerRef = useRef<HTMLDivElement>(null);
@@ -318,11 +316,6 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
   useEffect(() => {
     setVisiblePhotoCount(12);
   }, [filter]);
-
-  const handleShowreelRatio = (ratio: number) => {
-    setShowreelRatio(ratio);
-    setShowreelLandscape(ratio >= 1.2);
-  };
 
   const handlePreviewStart = (id: string) => {
     if (showreelPlaying) {
@@ -371,7 +364,7 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
       <div className="page-heading project-heading"><div><p className="section-kicker">{content.project.eyebrow}</p><h1 className="page-title">{content.project.title}</h1></div></div>
       <div className="showreel-wrap">
         <div className="showreel-copy"><span className="showreel-tag"><span className="live-dot" /> {content.project.showreelLabel}</span><p>{content.project.showreelFirstLine}<br /><em>{content.project.showreelSecondLine}</em></p><span className="showreel-time">{content.project.showreelTime}</span></div>
-        <div className={`showreel-player ${showreelLandscape ? 'showreel-landscape' : 'showreel-portrait'}`} ref={showreelPlayerRef} style={{ '--ratio': String(showreelRatio) } as CSSProperties}><VideoPlayer project={showreelProject} autoPlay={showreelPlaying} muted showControls fit={showreelLandscape ? 'cover' : 'cover'} preload="metadata" reportRatio={handleShowreelRatio} /><button type="button" className="showreel-play glass" aria-label={showreelPlaying ? 'Pause showreel' : 'Play showreel'} onClick={() => setShowreelPlaying((value) => !value)}>{showreelPlaying ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}</button><span className="showreel-serial">{content.project.showreelSerial}</span></div>
+        <div className="showreel-player" ref={showreelPlayerRef}><VideoPlayer project={showreelProject} autoPlay={showreelPlaying} muted showControls fit="contain" preload="metadata" /><button type="button" className="showreel-play glass" aria-label={showreelPlaying ? 'Pause showreel' : 'Play showreel'} onClick={() => setShowreelPlaying((value) => !value)}>{showreelPlaying ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}</button><span className="showreel-serial">{content.project.showreelSerial}</span></div>
       </div>
       <div className="project-toolbar"><div className="filter-list" role="tablist" aria-label="Filter projects">{content.project.filters.map((item) => <button key={item} role="tab" aria-selected={filter === item} type="button" className={`filter-chip glass ${filter === item ? 'active' : ''}`} onClick={() => setFilter(item)}>{item.toUpperCase()}</button>)}</div><span className="project-count">{filter === 'all' ? `${String(works.length).padStart(2, '0')} WORKS / ${content.intro.year || '2025'}` : `${String(currentCount).padStart(2, '0')} works / ${content.intro.year}`}</span></div>
       {filter === 'photo' ? (
@@ -470,7 +463,7 @@ function ProjectCard({ project, index, spanLastSingle, onSelect, className = '',
         />
       )}
       {project.duration && <span className="duration-badge glass">{project.duration}</span>}
-      <div className="card-overlay"><div className="card-label glass"><span className="card-category">{project.category.toUpperCase()} · {project.year}</span><h2>{project.title}</h2></div>{project.type === 'video' && <span className={`play-mark glass ${project.category === 'video' ? 'play-mark-centered' : ''}`}><Play size={14} fill="currentColor" /></span>}</div>
+      <div className="card-overlay"><div className="card-label glass"><span className="card-category">{project.category.toUpperCase()} · {project.year}</span><h2>{project.title}</h2></div></div>
     </motion.button>
   );
 }
