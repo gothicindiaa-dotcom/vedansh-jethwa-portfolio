@@ -240,7 +240,7 @@ export const content = {
       alt: 'Placeholder reel thumbnail — concert filming with vibrant lights',
       client: 'Portfolio',
       orientation: 'portrait',
-      year: '2025',
+      year: '2026',
       description: 'Placeholder reel — replace video and thumbnail with my own.',
     },
     {
