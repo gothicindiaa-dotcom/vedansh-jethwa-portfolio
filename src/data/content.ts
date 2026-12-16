@@ -82,7 +82,7 @@ export const content = {
   },
   intro: {
     year: '',
-    label: 'HG',
+    label: 'Biography',
     kicker: 'HELLO, I AM ',
     menu: ['Experience', 'Project', 'Contact'],
     note: 'Press ↑ ↓ to navigate · Enter to select',
