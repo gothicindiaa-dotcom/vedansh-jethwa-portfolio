@@ -834,6 +834,7 @@ img, video { max-width: 100%; }
 
 /* ---- Phone lightbox: definite video frame, no height collapse (≤767px only) ---- */
 @media (max-width: 767px) {
+  .lightbox-content.lightbox-portrait { grid-template-columns: minmax(0, 1fr) !important; }
   .lightbox-content .lightbox-media,
   .lightbox-content.lightbox-portrait .lightbox-media { height: auto; max-height: none; overflow: visible; }
   .lightbox-content .lightbox-media .video-frame,
