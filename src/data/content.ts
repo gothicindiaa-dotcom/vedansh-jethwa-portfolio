@@ -258,7 +258,7 @@ export const content = {
       description: 'Placeholder reel — replace video and thumbnail with my own.',
     },
     {
-      id: 'reel-placeholder-4',
+      id: 'BN Samachar',
       title: 'News Documentary',
       category: 'reels',
       type: 'video',
