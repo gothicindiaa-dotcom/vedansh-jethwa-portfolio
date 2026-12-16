@@ -153,7 +153,7 @@ export const content = {
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320914/Untitled_design_1.mp4',
       thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403792/IMG_9994.jpg',
       alt: 'Creator adjusting a phone on a tripod while recording a reel',
-      client: 'Ananta Shri',
+      client: 'Bench deli',
       orientation: 'portrait',
       year: '2025',
       description: 'Reels and doctor-focused shoot content for Ananth Shri.',
