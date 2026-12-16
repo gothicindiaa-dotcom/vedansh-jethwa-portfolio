@@ -224,7 +224,7 @@ export const content = {
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320904/Untitled_design.mp4',
       thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403792/IMG_9997.jpg',
       alt: 'Placeholder reel thumbnail — camera setup on set',
-      client: 'Portfolio',
+      client: 'Androsia',
       orientation: 'portrait',
       year: '2025',
       description: 'Placeholder reel — replace video and thumbnail with my own.',
