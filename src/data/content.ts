@@ -201,7 +201,7 @@ export const content = {
       description: 'YouTube videos created for Unspoken by Ananya and Meera.',
     },
     {
-      id: 'Podcast with Deepaks',
+      id: 'Podcast with Deepak',
       title: 'Podcast Intro Video',
       category: 'video',
       type: 'video',
