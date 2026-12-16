@@ -146,7 +146,7 @@ export const content = {
   projects: [
     {
       id: 'ananta-shri-reels',
-      title: 'Ananta Shri Reels',
+      title: 'Brand Promotional',
       category: 'reels',
       type: 'video',
       source: 'local',
