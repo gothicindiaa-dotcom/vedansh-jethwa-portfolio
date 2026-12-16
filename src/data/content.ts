@@ -156,7 +156,7 @@ export const content = {
       client: 'Bench deli',
       orientation: 'portrait',
       year: '2025',
-      description: 'Reels and doctor-focused shoot content for Ananth Shri.',
+      description: 'Short promotional reel for Bench Deli cafe, showcasing the food, ambience and vibe in a social-first format.',
     },
     {
       id: 'freelance',
