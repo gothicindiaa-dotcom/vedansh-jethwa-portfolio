@@ -145,7 +145,7 @@ export const content = {
 
   projects: [
     {
-      id: 'ananta-shri-reels',
+      id: 'reels',
       title: 'Cafe promotional video',
       category: 'reels',
       type: 'video',
@@ -253,7 +253,7 @@ export const content = {
       thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403791/IMG_9986.jpg',
       alt: 'Placeholder reel thumbnail — couple filmed in a cozy studio',
       client: 'IPS officer',
-      orientation: 'Shoot + Edit',
+      orientation: 'portrait',
       year: '2025',
       description: 'Event coverage shoot and edit for an IPS officer, delivered as a short reel.',
     },
