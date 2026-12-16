@@ -268,7 +268,7 @@ export const content = {
       alt: 'Placeholder reel thumbnail — videographer filming an event',
       client: 'BN Samachar',
       orientation: 'portrait',
-      year: '2025',
+      year: '2026',
       description: 'Placeholder reel — replace video and thumbnail with my own.',
     },
     {
