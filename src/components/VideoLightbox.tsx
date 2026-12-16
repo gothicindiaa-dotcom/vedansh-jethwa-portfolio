@@ -28,10 +28,19 @@ export function VideoLightbox({ item, items, onClose, onChange }: VideoLightboxP
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [photoFailed, setPhotoFailed] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinchStart = useRef<{ distance: number; zoom: number } | null>(null);
   const dragStart = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
   const lastTap = useRef(0);
+
+  const changeActiveItem = (index: number) => {
+    if (!items.length) return;
+    const nextIndex = (index + items.length) % items.length;
+    document.querySelectorAll<HTMLVideoElement>('.lightbox-backdrop video').forEach((video) => video.pause());
+    setActiveIndex(nextIndex);
+    onChange(items[nextIndex]);
+  };
 
   useEffect(() => {
     if (!item) return;
@@ -47,9 +56,17 @@ export function VideoLightbox({ item, items, onClose, onChange }: VideoLightboxP
   }, [item]);
 
   useEffect(() => {
+    if (!item) return;
+    const index = items.findIndex((entry) => entry.id === item.id);
+    setActiveIndex(index >= 0 ? index : 0);
+  }, [item, items]);
+
+  useEffect(() => {
     if (!item || isPhotoItem(item) || item.type !== 'video') return;
     const videos = document.querySelectorAll('video');
-    videos.forEach((video) => { if (!video.paused) video.pause(); });
+    videos.forEach((video) => {
+      if (!video.closest('.lightbox-backdrop') && !video.paused) video.pause();
+    });
   }, [item]);
 
   useEffect(() => {
@@ -70,23 +87,21 @@ export function VideoLightbox({ item, items, onClose, onChange }: VideoLightboxP
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const handleKeyDown = (event: KeyboardEvent) => {
-      const currentIndex = items.findIndex((entry) => entry.id === item.id);
       if (event.key === 'Escape') onClose();
-      if (event.key === 'ArrowLeft') onChange(items[(currentIndex - 1 + items.length) % items.length]);
-      if (event.key === 'ArrowRight') onChange(items[(currentIndex + 1) % items.length]);
+      if (event.key === 'ArrowLeft') changeActiveItem(activeIndex - 1);
+      if (event.key === 'ArrowRight') changeActiveItem(activeIndex + 1);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [item, items, onClose, onChange]);
+  }, [item, items, onClose, onChange, activeIndex]);
 
   if (!item) return null;
   const currentIndex = items.findIndex((entry) => entry.id === item.id);
-  const previous = items[(currentIndex - 1 + items.length) % items.length];
-  const next = items[(currentIndex + 1) % items.length];
-  const counter = `${String(currentIndex + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+  const navigationIndex = currentIndex >= 0 ? currentIndex : activeIndex;
+  const counter = `${String(navigationIndex + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
   const photoItem = isPhotoItem(item);
 
   const handleTouchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
@@ -100,7 +115,7 @@ export function VideoLightbox({ item, items, onClose, onChange }: VideoLightboxP
     const deltaY = touch.clientY - touchStart.current.y;
     touchStart.current = null;
     if (Math.abs(deltaY) > Math.abs(deltaX) && deltaY > 50) onClose();
-    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) onChange(deltaX > 0 ? previous : next);
+    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) changeActiveItem(navigationIndex + (deltaX > 0 ? -1 : 1));
   };
 
   const toggleZoom = () => {
@@ -171,6 +186,7 @@ export function VideoLightbox({ item, items, onClose, onChange }: VideoLightboxP
       >
         <button type="button" aria-label="Close preview" onClick={onClose} className="icon-button glass lightbox-close"><X size={20} /></button>
         <motion.div
+          key={item.id}
           className={`lightbox-content ${!photoItem && item.orientation === 'portrait' ? 'lightbox-portrait' : ''} ${photoItem ? 'lightbox-photo-content' : ''}`}
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -186,13 +202,18 @@ export function VideoLightbox({ item, items, onClose, onChange }: VideoLightboxP
                 </div>
               )
             ) : (
-              item.type === 'video' ? <VideoPlayer project={item} autoPlay muted showControls tapToToggle fit="contain" /> : <SafeImage src={item.src} fallbackSrc={item.thumbnail} alt={item.alt} className="lightbox-image" />
+              item.type === 'video' ? <VideoPlayer key={item.id} project={item} autoPlay muted showControls tapToToggle fit="contain" preload="auto" /> : <SafeImage src={item.src} fallbackSrc={item.thumbnail} alt={item.alt} className="lightbox-image" />
             )}
           </div>
           <div className="lightbox-info"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
+            <div className="lightbox-navigation" aria-label="Video navigation">
+              <button type="button" aria-label="Previous video" className="lightbox-nav-button glass" onClick={() => changeActiveItem(navigationIndex - 1)}><ArrowLeft size={18} /></button>
+              <span className="lightbox-counter">{counter}</span>
+              <button type="button" aria-label="Next video" className="lightbox-nav-button glass" onClick={() => changeActiveItem(navigationIndex + 1)}><ArrowRight size={18} /></button>
+            </div>
             {photoItem ? (
               <>
                 <span className="chip glass">PHOTOGRAPHY</span>
