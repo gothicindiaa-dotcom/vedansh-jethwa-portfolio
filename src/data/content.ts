@@ -188,7 +188,7 @@ export const content = {
     },
     {
       id: 'adops-unspoken',
-      title: 'Adops Unspoken',
+      title: '',
       category: 'video',
       type: 'video',
       source: 'local',
@@ -198,7 +198,7 @@ export const content = {
       client: 'Unspoken by Ananya & Meera',
       orientation: 'landscape',
       year: '2025',
-      description: 'YouTube videos created for Unspoken by Ananya and Meera.',
+      description: 'Documentary-style motion graphics video on the history of the Delhi Vidhan Sabha, with archival photos, typewriter text and map animations.',
     },
     {
       id: 'Podcast with Deepak',
