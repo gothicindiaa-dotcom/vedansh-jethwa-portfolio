@@ -124,8 +124,8 @@ export const content = {
   project: {
     eyebrow: 'Selected work / 2025',
     title: 'RECAP PROJECT 2025',
-    showreelFirstLine: 'EVERY FRAME',
-    showreelSecondLine: 'HAS A PULSE.',
+    showreelFirstLine: 'PERSONAL ',
+    showreelSecondLine: 'INTRODUCTION VIDEO',
     showreelLabel: 'Featured showreel',
     showreelTime: '01:24 — 02:25',
     showreelSerial: 'VJ / 001',
@@ -184,7 +184,7 @@ export const content = {
       client: 'Portfolio',
       orientation: 'landscape',
       year: '2025',
-      description: 'Social media handling, reels, and shoot work across three accounts.',
+      description: '',
     },
     {
       id: 'adops-unspoken',
