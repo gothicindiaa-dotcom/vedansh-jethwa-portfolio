@@ -11,7 +11,6 @@ interface VideoPlayerProps {
   fit?: 'cover' | 'contain';
   preload?: 'auto' | 'metadata';
   reportRatio?: (ratio: number) => void;
-  thumbnailBackdrop?: boolean;
   className?: string;
 }
 
@@ -35,7 +34,7 @@ function formatTime(seconds: number): string {
   return `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
-export function VideoPlayer({ project, autoPlay = false, muted = true, showControls = true, tapToToggle = false, fit = 'cover', preload = 'auto', reportRatio, thumbnailBackdrop = false, className = '' }: VideoPlayerProps) {
+export function VideoPlayer({ project, autoPlay = false, muted = true, showControls = true, tapToToggle = false, fit = 'cover', preload = 'auto', reportRatio, className = '' }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLInputElement>(null);
@@ -49,28 +48,6 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
   const [videoBroken, setVideoBroken] = useState(false);
   const [fallbackFullscreen, setFallbackFullscreen] = useState(false);
   const embedUrl = getEmbedUrl(project);
-
-  useEffect(() => {
-    setVideoBroken(false);
-    setPlayRejected(false);
-  }, [project.src]);
-
-  useEffect(() => {
-    if (videoBroken || embedUrl) return;
-    const video = videoRef.current;
-    if (!video) return;
-    const markLoaded = () => window.clearTimeout(timer);
-    const timer = window.setTimeout(() => {
-      if (video.readyState < 1) setVideoBroken(true);
-    }, 8000);
-    video.addEventListener('loadeddata', markLoaded, { once: true });
-    video.addEventListener('playing', markLoaded, { once: true });
-    return () => {
-      window.clearTimeout(timer);
-      video.removeEventListener('loadeddata', markLoaded);
-      video.removeEventListener('playing', markLoaded);
-    };
-  }, [videoBroken, embedUrl, project.src]);
 
   useEffect(() => {
     if (!videoRef.current) return;
@@ -135,8 +112,7 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
 
   const handleVideoError = () => {
     const code = videoRef.current?.error?.code;
-    if (code === 1) return;
-    setVideoBroken(true);
+    if (code === 3 || code === 4) setVideoBroken(true);
   };
 
   const handleProgress = () => {
@@ -209,7 +185,6 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
     <div
       ref={frameRef}
       className={`video-frame group ${className} ${fallbackFullscreen ? 'video-fs-fallback' : ''}`}
-      style={thumbnailBackdrop ? { backgroundImage: `url("${project.thumbnail}")` } : undefined}
       onClick={handleSurfaceClick}
     >
       <video
@@ -227,7 +202,7 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
         onError={handleVideoError}
         className={`absolute inset-0 h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
       >
-        <source src={project.src} type="video/mp4" onError={() => setVideoBroken(true)} />
+        <source src={project.src} type="video/mp4" onError={handleVideoError} />
       </video>
       {playRejected && !isPlaying && (
         <button type="button" aria-label="Play video" className="video-big-play" onClick={(event) => { event.stopPropagation(); attemptPlay(); }}>
