@@ -266,7 +266,7 @@ export const content = {
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797356123/IMG_6324.mp4',
       thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403791/IMG_9991.jpg',
       alt: 'Placeholder reel thumbnail — videographer filming an event',
-      client: 'Portfolio',
+      client: 'BN Samachar',
       orientation: 'portrait',
       year: '2025',
       description: 'Placeholder reel — replace video and thumbnail with my own.',
