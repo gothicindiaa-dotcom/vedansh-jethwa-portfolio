@@ -227,7 +227,7 @@ export const content = {
       client: 'Androsia',
       orientation: 'portrait',
       year: '2025',
-      description: 'Placeholder reel — replace video and thumbnail with my own.',
+      description: 'Reel showcasing the Androsia office and team culture, edited with quick cuts and captions',
     },
     {
       id: 'reel-placeholder-2',
