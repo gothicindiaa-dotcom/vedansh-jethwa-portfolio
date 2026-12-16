@@ -218,7 +218,7 @@ function ProfileScreen({ prefersReducedMotion }: { prefersReducedMotion: boolean
       <div className="profile-layout">
         <div className="profile-portrait-column">
           <div className="page-heading profile-heading">
-            <div><p className="profile-hello">{content.profile.hello}</p><h1 className="profile-name"><span>PORTFOLIO</span><span></span></h1></div>
+            <div><p className="profile-hello">{content.profile.hello}</p><h1 className="profile-name"><span>EXPERIENCE</span><span></span></h1></div>
           </div>
           <div className="profile-portrait-glow" aria-hidden="true" />
           <div className="spark spark-a" /><div className="spark spark-b" /><div className="spark spark-c" />
