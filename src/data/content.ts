@@ -159,7 +159,7 @@ export const content = {
       description: 'Reels and doctor-focused shoot content for Ananth Shri.',
     },
     {
-      id: 'freelance-reels',
+      id: 'freelance',
       title: 'Song motion graphics',
       category: 'reels',
       type: 'video',
