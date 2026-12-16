@@ -151,7 +151,7 @@ export const content = {
       type: 'video',
       source: 'local',
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320914/Untitled_design_1.mp4',
-      thumbnail: 'https://images.pexels.com/photos/7676435/pexels-photo-7676435.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403792/IMG_9994.jpg',
       alt: 'Creator adjusting a phone on a tripod while recording a reel',
       client: 'Ananta Shri',
       orientation: 'portrait',
