@@ -193,7 +193,7 @@ export const content = {
       type: 'video',
       source: 'local',
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797355670/IMG_9977.mov',
-      thumbnail: 'https://images.pexels.com/photos/8799984/pexels-photo-8799984.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403790/IMG_9983.jpg',
       alt: 'Camera crew filming a YouTube episode indoors',
       client: 'Unspoken by Ananya & Meera',
       orientation: 'landscape',
