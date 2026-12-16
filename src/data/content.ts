@@ -212,7 +212,7 @@ export const content = {
       client: 'Adops Network',
       orientation: 'landscape',
       year: '2026',
-      description: 'Video editing and social-first news content for BN Samachar.',
+      description: 'Podcast intro video for Adops Network, edited with titles, graphics and a social-first look',
     },
     // PLACEHOLDER: replace video and thumbnail with my own (5 reels below)
     {
