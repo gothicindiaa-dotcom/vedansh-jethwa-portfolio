@@ -160,7 +160,7 @@ export const content = {
     },
     {
       id: 'freelance-reels',
-      title: 'Freelance Reels',
+      title: 'Song motion graphics',
       category: 'reels',
       type: 'video',
       source: 'local',
