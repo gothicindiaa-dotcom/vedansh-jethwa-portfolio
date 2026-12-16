@@ -7,8 +7,6 @@ import {
   ExternalLink,
   GalleryHorizontalEnd,
   Mail,
-  Pause,
-  Play,
   Send,
   UserRound,
 } from 'lucide-react';
@@ -364,7 +362,7 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
       <div className="page-heading project-heading"><div><p className="section-kicker">{content.project.eyebrow}</p><h1 className="page-title">{content.project.title}</h1></div></div>
       <div className="showreel-wrap">
         <div className="showreel-copy"><span className="showreel-tag"><span className="live-dot" /> {content.project.showreelLabel}</span><p>{content.project.showreelFirstLine}<br /><em>{content.project.showreelSecondLine}</em></p><span className="showreel-time">{content.project.showreelTime}</span></div>
-        <div className="showreel-player" ref={showreelPlayerRef}><VideoPlayer project={showreelProject} autoPlay={showreelPlaying} muted showControls fit="contain" preload="metadata" /><button type="button" className="showreel-play glass" aria-label={showreelPlaying ? 'Pause showreel' : 'Play showreel'} onClick={() => setShowreelPlaying((value) => !value)}>{showreelPlaying ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}</button><span className="showreel-serial">{content.project.showreelSerial}</span></div>
+        <div className="showreel-player" ref={showreelPlayerRef}><VideoPlayer project={showreelProject} autoPlay={showreelPlaying} muted showControls fit="contain" preload="metadata" /><span className="showreel-serial">{content.project.showreelSerial}</span></div>
       </div>
       <div className="project-toolbar"><div className="filter-list" role="tablist" aria-label="Filter projects">{content.project.filters.map((item) => <button key={item} role="tab" aria-selected={filter === item} type="button" className={`filter-chip glass ${filter === item ? 'active' : ''}`} onClick={() => setFilter(item)}>{item.toUpperCase()}</button>)}</div><span className="project-count">{filter === 'all' ? `${String(works.length).padStart(2, '0')} WORKS / ${content.intro.year || '2025'}` : `${String(currentCount).padStart(2, '0')} works / ${content.intro.year}`}</span></div>
       {filter === 'photo' ? (
