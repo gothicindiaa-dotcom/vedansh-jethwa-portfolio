@@ -125,7 +125,7 @@ export const content = {
     eyebrow: 'Selected work / 2025',
     title: 'RECAP PROJECT 2025',
     showreelFirstLine: 'PERSONAL ',
-    showreelSecondLine: 'INTRODUCTION VIDEO',
+    showreelSecondLine: 'DUCTION VIDEO',
     showreelLabel: 'Featured showreel',
     showreelTime: '01:24 — 02:25',
     showreelSerial: 'VJ / 001',
