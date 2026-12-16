@@ -839,23 +839,16 @@ img, video { max-width: 100%; }
   .lightbox-content .lightbox-media .video-frame,
   .lightbox-content.lightbox-portrait .lightbox-media .video-frame {
     position: relative;
+    height: auto;
+    max-height: min(62dvh, calc(100vw * 16 / 9));
+    aspect-ratio: 9 / 16;
     width: 100%;
     max-width: 100%;
     margin-inline: auto;
     background: #000 center / cover no-repeat;
   }
-  /* Portrait reel frame: definite height, beats every older portrait rule */
-  .lightbox-content.lightbox-portrait .lightbox-media .video-frame {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: min(62svh, calc(100vw * 16 / 9)) !important;
-    height: min(62dvh, calc(100vw * 16 / 9)) !important;
-    max-height: none !important;
-    min-height: 0 !important;
-    aspect-ratio: auto !important;
-    margin-inline: auto !important;
-  }
-  .lightbox-content:not(.lightbox-portrait) .lightbox-media .video-frame { aspect-ratio: 16 / 9; height: auto; width: 100%; max-width: 100%; }
+  .lightbox-content:not(.lightbox-portrait) .lightbox-media .video-frame,
+  .lightbox-content.lightbox-landscape .lightbox-media .video-frame { aspect-ratio: 16 / 9; height: auto; width: 100%; max-width: 100%; }
   .lightbox-content .lightbox-media .video-frame video,
   .lightbox-content.lightbox-portrait .lightbox-media .video-frame video {
     position: absolute;
