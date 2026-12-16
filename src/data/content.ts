@@ -179,7 +179,7 @@ export const content = {
       type: 'video',
       source: 'local',
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320914/Untitled_design_3.mp4',
-      thumbnail: 'https://images.pexels.com/photos/10563275/pexels-photo-10563275.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403790/IMG_9993.jpg',
       alt: 'Film crew capturing culinary content in a modern kitchen',
       client: 'Ambrosia Botanical',
       orientation: 'landscape',
