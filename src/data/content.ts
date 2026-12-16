@@ -209,7 +209,7 @@ export const content = {
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320914/Untitled_design_3.mp4',
       thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403790/IMG_9993.jpg',
       alt: 'Behind-the-scenes shoot with lighting and camera setup',
-      client: '',
+      client: 'Adops Network',
       orientation: 'landscape',
       year: '2026',
       description: 'Video editing and social-first news content for BN Samachar.',
