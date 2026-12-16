@@ -170,7 +170,7 @@ export const content = {
       client: 'Portfolio',
       orientation: 'portrait',
       year: '2025',
-      description: 'Trendy Instagram reels as per client needs and current trends.',
+      description: 'Motion graphics reel with animated typography and visuals synced to the beat of a song',
     },
     {
       id: 'Real Estate ai video',
