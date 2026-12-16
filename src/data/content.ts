@@ -244,7 +244,7 @@ export const content = {
       description: 'Placeholder reel — replace video and thumbnail with my own.',
     },
     {
-      id: 'reel-placeholder-3',
+      id: 'IPS officer',
       title: 'Event Coverage',
       category: 'reels',
       type: 'video',
