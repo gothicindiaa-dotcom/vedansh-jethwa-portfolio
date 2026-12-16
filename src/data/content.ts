@@ -206,7 +206,7 @@ export const content = {
       category: 'video',
       type: 'video',
       source: 'url',
-      src: '',
+      src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320914/Untitled_design_3.mp4',
       thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403790/IMG_9989.jpg',
       alt: 'Behind-the-scenes shoot with lighting and camera setup',
       client: 'BN Samachar',
