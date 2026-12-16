@@ -126,7 +126,7 @@ export const content = {
     title: 'RECAP PROJECT 2025',
     showreelFirstLine: 'PERSONAL INTRO ',
     showreelSecondLine: ' DUCTION VIDEO',
-    showreelLabel: 'Featured showreel',
+    showreelLabel: 'Overall video',
     showreelTime: '01:24 — 02:25',
     showreelSerial: 'VJ / 001',
     filters: ['all', 'reels', 'video', 'photo'] as const,
