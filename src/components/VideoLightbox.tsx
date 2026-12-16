@@ -49,7 +49,11 @@ export function VideoLightbox({ item, items, onClose, onChange }: VideoLightboxP
   useEffect(() => {
     if (!item || isPhotoItem(item) || item.type !== 'video') return;
     const videos = document.querySelectorAll('video');
-    videos.forEach((video) => { if (!video.paused) video.pause(); });
+    videos.forEach((video) => {
+      if (video.paused) return;
+      if (video.closest('.lightbox-backdrop')) return;
+      video.pause();
+    });
   }, [item]);
 
   useEffect(() => {
@@ -186,7 +190,7 @@ export function VideoLightbox({ item, items, onClose, onChange }: VideoLightboxP
                 </div>
               )
             ) : (
-              item.type === 'video' ? <VideoPlayer project={item} autoPlay muted showControls tapToToggle fit="contain" /> : <SafeImage src={item.src} fallbackSrc={item.thumbnail} alt={item.alt} className="lightbox-image" />
+              item.type === 'video' ? <VideoPlayer project={item} autoPlay muted showControls tapToToggle fit="contain" thumbnailBackdrop /> : <SafeImage src={item.src} fallbackSrc={item.thumbnail} alt={item.alt} className="lightbox-image" />
             )}
           </div>
           <div className="lightbox-info"
