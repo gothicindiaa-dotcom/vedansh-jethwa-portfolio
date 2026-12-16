@@ -195,7 +195,7 @@ export const content = {
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797355670/IMG_9977.mov',
       thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403790/IMG_9983.jpg',
       alt: 'Camera crew filming a YouTube episode ',
-      client: 'Documentary video',
+      client: 'Vidhansabha',
       orientation: 'landscape',
       year: '2025',
       description: 'Documentary-style motion graphics video on the history of the Delhi Vidhan Sabha, with archival photos, typewriter text and map animations.',
