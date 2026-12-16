@@ -283,7 +283,7 @@ export const content = {
       client: 'Wash4you',
       orientation: 'portrait',
       year: '2026',
-      description: 'Motion graphics reel promoting Wash4you services',
+      description: 'Motion graphics reel promoting Wash4you services.',
     },
   ] satisfies Project[],
   social: [
