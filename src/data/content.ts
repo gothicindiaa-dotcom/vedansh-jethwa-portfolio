@@ -145,7 +145,7 @@ export const content = {
   // To add a video: 1) upload it to Cloudinary, 2) paste the .mp4 link in video and the .jpg link in thumbnail, 3) set category to 'reels' (portrait) or 'video' (landscape).
   projects: [
     {
-      id: '',
+      id: 'ananta-shri-reels',
       title: 'Brand Promotional',
       category: 'reels',
       type: 'video',
@@ -159,7 +159,7 @@ export const content = {
       description: 'Reels and doctor-focused shoot content for Ananth Shri.',
     },
     {
-      id: '',
+      id: 'freelance-reels',
       title: 'Freelance Reels',
       category: 'reels',
       type: 'video',
