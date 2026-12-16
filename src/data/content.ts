@@ -280,7 +280,7 @@ export const content = {
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797356142/IMG_9508.mp4',
       thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403790/IMG_9990.jpg',
       alt: 'Placeholder reel thumbnail — creator with a gimbal at a night event',
-      client: 'Portfolio',
+      client: 'Wash4you',
       orientation: 'portrait',
       year: '2025',
       description: 'Placeholder reel — replace video and thumbnail with my own.',
