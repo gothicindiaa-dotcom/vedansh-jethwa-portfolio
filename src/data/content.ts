@@ -241,7 +241,7 @@ export const content = {
       client: 'Portfolio',
       orientation: 'portrait',
       year: '2026',
-      description: 'Placeholder reel — replace video and thumbnail with my own.',
+      description: 'Informational short-form video explaining a topic clearly with captions and on-screen graphics.',
     },
     {
       id: 'IPS officer',
