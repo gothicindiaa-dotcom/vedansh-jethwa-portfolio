@@ -123,7 +123,7 @@ export const content = {
   ] satisfies Skill[],
   project: {
     eyebrow: 'Selected work / 2025',
-    title: 'RECAP PROJECT 2025',
+    title: 'PROJECT 2025 - 2026',
     showreelFirstLine: 'PERSONAL INTRO ',
     showreelSecondLine: ' DUCTION VIDEO',
     showreelLabel: 'Overall video',
