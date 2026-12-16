@@ -207,7 +207,7 @@ export const content = {
       type: 'video',
       source: 'BN Samachar',
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797344582/IMG_9975.mov',
-      thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797318590/Screenshot_128.png',
+      thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403790/IMG_9989.jpg',
       alt: 'Behind-the-scenes shoot with lighting and camera setup',
       client: 'BN Samachar',
       orientation: 'landscape',
