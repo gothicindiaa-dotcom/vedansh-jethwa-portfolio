@@ -216,7 +216,7 @@ export const content = {
     },
     // PLACEHOLDER: replace video and thumbnail with my own (5 reels below)
     {
-      id: 'reel-placeholder-1',
+      id: 'REEL',
       title: 'Reel 03',
       category: 'reels',
       type: 'video',
