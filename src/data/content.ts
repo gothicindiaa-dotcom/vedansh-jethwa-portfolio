@@ -259,7 +259,7 @@ export const content = {
     },
     {
       id: 'reel-placeholder-4',
-      title: 'Reel 06',
+      title: 'News Documentary',
       category: 'reels',
       type: 'video',
       source: 'local',
