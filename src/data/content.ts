@@ -146,7 +146,7 @@ export const content = {
   projects: [
     {
       id: 'ananta-shri-reels',
-      title: 'Ananta Shri Reels',
+      title: 'Cafe promotional video',
       category: 'reels',
       type: 'video',
       source: 'local',
@@ -238,7 +238,7 @@ export const content = {
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797343914/IMG_9972.mov',
       thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797404437/Screenshot_138.png',
       alt: 'Placeholder reel thumbnail — concert filming with vibrant lights',
-      client: 'Portfolio',
+      client: '',
       orientation: 'portrait',
       year: '2025',
       description: 'Placeholder reel — replace video and thumbnail with my own.',
