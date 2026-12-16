@@ -133,7 +133,7 @@ export const content = {
     footerNote: 'Click any frame to enter.',
   },
   showreel: {
-    video: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797344582/IMG_9975.mov',
+    video: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797409377/vedansh_reel_sky_v7_varied.mp4',
     thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403790/IMG_9989.jpg',
     title: 'SHOWREEL 2025',
   },
