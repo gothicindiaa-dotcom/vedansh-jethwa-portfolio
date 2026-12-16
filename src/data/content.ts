@@ -184,7 +184,7 @@ export const content = {
       client: 'AI VIDEO',
       orientation: 'landscape',
       year: '2025',
-      description: '',
+      description: 'AI-generated real estate video presenting a property with cinematic visuals and smooth transitions.',
     },
     {
       id: 'Delhi Vidhan Sabha History',
