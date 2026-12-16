@@ -255,7 +255,7 @@ export const content = {
       client: 'IPS officer',
       orientation: 'Shoot + Edit',
       year: '2025',
-      description: 'Placeholder reel — replace video and thumbnail with my own.',
+      description: 'Event coverage shoot and edit for an IPS officer, delivered as a short reel.',
     },
     {
       id: 'BN Samachar',
