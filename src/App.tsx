@@ -13,7 +13,7 @@ import {
   UserRound,
 } from 'lucide-react';
 import { FaDiscord, FaInstagram, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
-import { type FormEvent, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FormEvent, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { SafeImage } from '@/components/SafeImage';
 import { VideoLightbox } from '@/components/VideoLightbox';
 import { VideoPlayer } from '@/components/VideoPlayer';
@@ -303,7 +303,10 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
   const isLargeScreen = useIsLargeScreen();
   const [filter, setFilter] = useState<FilterValue>('all');
   const [showreelPlaying, setShowreelPlaying] = useState(true);
+  const [showreelRatio, setShowreelRatio] = useState(16 / 9);
+  const [showreelLandscape, setShowreelLandscape] = useState(true);
   const [visiblePhotoCount, setVisiblePhotoCount] = useState(12);
+  const [hoverPreviewId, setHoverPreviewId] = useState<string | null>(null);
   const showreelPlayerRef = useRef<HTMLDivElement>(null);
   const showreelWasPlayingRef = useRef(false);
   const filteredProjects = useMemo(() => filter === 'all' ? content.projects : content.projects.filter((project) => project.category === filter), [filter]);
@@ -316,26 +319,49 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
     setVisiblePhotoCount(12);
   }, [filter]);
 
+  const handleShowreelRatio = (ratio: number) => {
+    setShowreelRatio(ratio);
+    setShowreelLandscape(ratio >= 1.2);
+  };
+
+  const handlePreviewStart = (id: string) => {
+    if (showreelPlaying) {
+      showreelWasPlayingRef.current = true;
+      setShowreelPlaying(false);
+    }
+    setHoverPreviewId(id);
+  };
+
+  const handlePreviewEnd = () => {
+    setHoverPreviewId(null);
+    if (!showreelWasPlayingRef.current) return;
+    showreelWasPlayingRef.current = false;
+    const bounds = showreelPlayerRef.current?.getBoundingClientRect();
+    if (bounds && bounds.top < window.innerHeight && bounds.bottom > 0) setShowreelPlaying(true);
+  };
+
+  const handleLightboxOpen = () => {
+    if (showreelPlaying) {
+      showreelWasPlayingRef.current = true;
+      setShowreelPlaying(false);
+    }
+  };
+
+  const handleLightboxClose = () => {
+    if (!showreelWasPlayingRef.current) return;
+    showreelWasPlayingRef.current = false;
+    const bounds = showreelPlayerRef.current?.getBoundingClientRect();
+    if (bounds && bounds.top < window.innerHeight && bounds.bottom > 0) setShowreelPlaying(true);
+  };
+
   useEffect(() => {
-    const handleLightboxOpen = () => {
-      if (showreelPlaying) {
-        showreelWasPlayingRef.current = true;
-        setShowreelPlaying(false);
-      }
-    };
-    const handleLightboxClose = () => {
-      if (!showreelWasPlayingRef.current) return;
-      showreelWasPlayingRef.current = false;
-      const bounds = showreelPlayerRef.current?.getBoundingClientRect();
-      if (bounds && bounds.top < window.innerHeight && bounds.bottom > 0) setShowreelPlaying(true);
-    };
     window.addEventListener('portfolio-lightbox-open', handleLightboxOpen);
     window.addEventListener('portfolio-lightbox-close', handleLightboxClose);
     return () => {
       window.removeEventListener('portfolio-lightbox-open', handleLightboxOpen);
       window.removeEventListener('portfolio-lightbox-close', handleLightboxClose);
     };
-  }, [showreelPlaying]);
+  });
 
   const selectProject = (project: Project) => onSelect(project, filter === 'all' ? allItems : filteredProjects);
   const selectPhoto = (photo: PhotoAsset) => onSelect(photo, photography);
@@ -345,7 +371,7 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
       <div className="page-heading project-heading"><div><p className="section-kicker">{content.project.eyebrow}</p><h1 className="page-title">{content.project.title}</h1></div></div>
       <div className="showreel-wrap">
         <div className="showreel-copy"><span className="showreel-tag"><span className="live-dot" /> {content.project.showreelLabel}</span><p>{content.project.showreelFirstLine}<br /><em>{content.project.showreelSecondLine}</em></p><span className="showreel-time">{content.project.showreelTime}</span></div>
-        <div className="showreel-player" ref={showreelPlayerRef}><VideoPlayer project={showreelProject} autoPlay={showreelPlaying} muted showControls fit="contain" preload="metadata" /><button type="button" className="showreel-play glass" aria-label={showreelPlaying ? 'Pause showreel' : 'Play showreel'} onClick={() => setShowreelPlaying((value) => !value)}>{showreelPlaying ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}</button><span className="showreel-serial">{content.project.showreelSerial}</span></div>
+        <div className={`showreel-player ${showreelLandscape ? 'showreel-landscape' : 'showreel-portrait'}`} ref={showreelPlayerRef} style={{ '--ratio': String(showreelRatio) } as CSSProperties}><VideoPlayer project={showreelProject} autoPlay={showreelPlaying} muted showControls fit={showreelLandscape ? 'cover' : 'cover'} preload="metadata" reportRatio={handleShowreelRatio} /><button type="button" className="showreel-play glass" aria-label={showreelPlaying ? 'Pause showreel' : 'Play showreel'} onClick={() => setShowreelPlaying((value) => !value)}>{showreelPlaying ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}</button><span className="showreel-serial">{content.project.showreelSerial}</span></div>
       </div>
       <div className="project-toolbar"><div className="filter-list" role="tablist" aria-label="Filter projects">{content.project.filters.map((item) => <button key={item} role="tab" aria-selected={filter === item} type="button" className={`filter-chip glass ${filter === item ? 'active' : ''}`} onClick={() => setFilter(item)}>{item.toUpperCase()}</button>)}</div><span className="project-count">{filter === 'all' ? `${String(works.length).padStart(2, '0')} WORKS / ${content.intro.year || '2025'}` : `${String(currentCount).padStart(2, '0')} works / ${content.intro.year}`}</span></div>
       {filter === 'photo' ? (
@@ -357,14 +383,14 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
               {row.map((work, index) => {
                 const project = content.projects.find((entry) => entry.id === work.id);
                 if (!project) return null;
-                return <ProjectCard key={work.id} project={project} index={index} spanLastSingle={false} onSelect={selectProject} className={`mosaic-tile ${work.type}-tile`} />;
+                return <ProjectCard key={work.id} project={project} index={index} spanLastSingle={false} onSelect={selectProject} className={`mosaic-tile ${work.type}-tile`} previewing={hoverPreviewId === work.id} onPreviewStart={() => handlePreviewStart(work.id)} onPreviewEnd={handlePreviewEnd} />;
               })}
             </div>
           ))}
         </div>
       ) : (
         <div className={`project-grid ${filter === 'reels' ? 'grid-reels' : ''} ${filter === 'video' ? 'grid-video' : ''}`}>
-          {filteredProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} spanLastSingle={project.id === lastSingleProjectId} onSelect={selectProject} />)}
+          {filteredProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} spanLastSingle={project.id === lastSingleProjectId} onSelect={selectProject} previewing={hoverPreviewId === project.id} onPreviewStart={() => handlePreviewStart(project.id)} onPreviewEnd={handlePreviewEnd} />)}
           {filter === 'all' && collagePhotos.map((photo) => <PhotoCollageCard key={photo.id} photo={photo} variant="all" onSelect={selectPhoto} />)}
           {filter === 'all' && <ViewAllPhotosCard count={individualPhotos.length} onClick={() => setFilter('photo')} />}
         </div>
@@ -374,10 +400,75 @@ function ProjectScreen({ onSelect, prefersReducedMotion }: { onSelect: (item: Li
   );
 }
 
-function ProjectCard({ project, index, spanLastSingle, onSelect, className = '' }: { project: Project; index: number; spanLastSingle: boolean; onSelect: (project: Project) => void; className?: string }) {
+function ProjectCard({ project, index, spanLastSingle, onSelect, className = '', previewing = false, onPreviewStart, onPreviewEnd }: { project: Project; index: number; spanLastSingle: boolean; onSelect: (project: Project) => void; className?: string; previewing?: boolean; onPreviewStart?: () => void; onPreviewEnd?: () => void }) {
+  const previewRef = useRef<HTMLVideoElement | null>(null);
+  const hoverTimerRef = useRef<number | undefined>(undefined);
+  const [previewReady, setPreviewReady] = useState(false);
+  const canHover = typeof window !== 'undefined'
+    && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    && !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+
+  const clearHoverTimer = () => {
+    if (hoverTimerRef.current) window.clearTimeout(hoverTimerRef.current);
+    hoverTimerRef.current = undefined;
+  };
+
+  const armPreview = () => {
+    if (!canHover || previewing) return;
+    clearHoverTimer();
+    hoverTimerRef.current = window.setTimeout(() => onPreviewStart?.(), 150);
+  };
+
+  const disarmPreview = () => {
+    clearHoverTimer();
+    if (!previewing) return;
+    const video = previewRef.current;
+    if (video) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+    setPreviewReady(false);
+    onPreviewEnd?.();
+  };
+
+  useEffect(() => disarmPreview, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const startPreview = (video: HTMLVideoElement | null) => {
+    if (!video || !previewing || previewReady) return;
+    video.muted = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    void video.play().catch(() => undefined);
+  };
+
   return (
-    <motion.button type="button" className={`project-card card-${project.orientation} card-${project.category} ${spanLastSingle ? 'card-last-single' : ''} ${className}`} onClick={() => onSelect(project)} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: index * 0.05 }}>
+    <motion.button
+      type="button"
+      className={`project-card card-${project.orientation} card-${project.category} ${spanLastSingle ? 'card-last-single' : ''} ${className} ${previewing ? 'is-previewing' : ''}`}
+      onClick={() => { disarmPreview(); onSelect(project); }}
+      onMouseEnter={armPreview}
+      onMouseLeave={disarmPreview}
+      onFocus={armPreview}
+      onBlur={disarmPreview}
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, delay: index * 0.05 }}
+    >
       <SafeImage src={project.thumbnail} alt={project.alt} loading="lazy" />
+      {previewing && canHover && (
+        <video
+          ref={(element) => { previewRef.current = element; startPreview(element); }}
+          src={project.src}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          onPlaying={() => setPreviewReady(true)}
+          className={`card-preview ${previewReady ? 'card-preview-visible' : ''}`}
+        />
+      )}
       {project.duration && <span className="duration-badge glass">{project.duration}</span>}
       <div className="card-overlay"><div className="card-label glass"><span className="card-category">{project.category.toUpperCase()} · {project.year}</span><h2>{project.title}</h2></div>{project.type === 'video' && <span className={`play-mark glass ${project.category === 'video' ? 'play-mark-centered' : ''}`}><Play size={14} fill="currentColor" /></span>}</div>
     </motion.button>

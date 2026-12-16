@@ -168,8 +168,6 @@ export function VideoLightbox({ item, items, onClose, onChange }: VideoLightboxP
         aria-modal="true"
         aria-label={`${photoItem ? 'Photo' : item.title} preview`}
         onClick={onClose}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
       >
         <button type="button" aria-label="Close preview" onClick={onClose} className="icon-button glass lightbox-close"><X size={20} /></button>
         <motion.div
@@ -180,7 +178,7 @@ export function VideoLightbox({ item, items, onClose, onChange }: VideoLightboxP
           transition={{ duration: 0.25, ease: 'easeOut' }}
           onClick={(event) => event.stopPropagation()}
         >
-          <div className={`lightbox-media ${photoItem ? 'lightbox-photo-media' : ''}`}>
+          <div className={`lightbox-media ${photoItem ? 'lightbox-photo-media' : ''} ${!photoItem && item.type === 'video' ? 'lightbox-video-area' : ''}`}>
             {photoItem ? (
               photoFailed ? <span className="photo-error-tile lightbox-photo-error"><ImageIcon size={20} aria-hidden="true" /></span> : (
                 <div className="lightbox-photo-stage" onPointerDown={handlePhotoPointerDown} onPointerMove={handlePhotoPointerMove} onPointerUp={handlePhotoPointerUp} onPointerCancel={handlePhotoPointerUp}>
@@ -191,7 +189,10 @@ export function VideoLightbox({ item, items, onClose, onChange }: VideoLightboxP
               item.type === 'video' ? <VideoPlayer project={item} autoPlay muted showControls tapToToggle fit="contain" /> : <SafeImage src={item.src} fallbackSrc={item.thumbnail} alt={item.alt} className="lightbox-image" />
             )}
           </div>
-          <div className="lightbox-info">
+          <div className="lightbox-info"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
             {photoItem ? (
               <>
                 <span className="chip glass">PHOTOGRAPHY</span>

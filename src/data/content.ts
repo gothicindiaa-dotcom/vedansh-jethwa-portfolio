@@ -205,7 +205,7 @@ export const content = {
       title: 'BN Samachar',
       category: 'video',
       type: 'video',
-      source: 'BN Samachar',
+      source: 'url',
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797344582/IMG_9975.mov',
       thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403790/IMG_9989.jpg',
       alt: 'Behind-the-scenes shoot with lighting and camera setup',

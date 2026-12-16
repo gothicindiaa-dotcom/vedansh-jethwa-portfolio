@@ -10,6 +10,7 @@ interface VideoPlayerProps {
   tapToToggle?: boolean;
   fit?: 'cover' | 'contain';
   preload?: 'auto' | 'metadata';
+  reportRatio?: (ratio: number) => void;
   className?: string;
 }
 
@@ -33,7 +34,7 @@ function formatTime(seconds: number): string {
   return `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
-export function VideoPlayer({ project, autoPlay = false, muted = true, showControls = true, tapToToggle = false, fit = 'cover', preload = 'auto', className = '' }: VideoPlayerProps) {
+export function VideoPlayer({ project, autoPlay = false, muted = true, showControls = true, tapToToggle = false, fit = 'cover', preload = 'auto', reportRatio, className = '' }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const progressBarRef = useRef<HTMLInputElement>(null);
   const timeLabelRef = useRef<HTMLSpanElement>(null);
@@ -42,6 +43,8 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
   const [isPlaying, setIsPlaying] = useState(autoPlay);
   const [isMuted, setIsMuted] = useState(muted);
   const [duration, setDuration] = useState(0);
+  const [playRejected, setPlayRejected] = useState(false);
+  const [videoBroken, setVideoBroken] = useState(false);
   const embedUrl = getEmbedUrl(project);
 
   useEffect(() => {
@@ -64,13 +67,16 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
   }, []);
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.muted = muted;
-      if (autoPlay) {
-        void videoRef.current.play().catch(() => undefined);
-      } else {
-        videoRef.current.pause();
-      }
+    if (!videoRef.current) return;
+    const video = videoRef.current;
+    video.muted = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    if (autoPlay) {
+      video.play().then(() => setPlayRejected(false)).catch(() => setPlayRejected(true));
+    } else {
+      video.pause();
     }
   }, [autoPlay, muted]);
 
@@ -86,12 +92,32 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
   };
 
   const handleSurfaceClick = (event: MouseEvent<HTMLDivElement>) => {
-    if (tapToToggle && event.target === videoRef.current) togglePlayback();
+    if (tapToToggle && event.target === videoRef.current) attemptPlay();
+  };
+
+  const attemptPlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    video.play().then(() => setPlayRejected(false)).catch(() => setPlayRejected(true));
+  };
+
+  const handleVideoError = () => {
+    const code = videoRef.current?.error?.code;
+    if (code === 3 || code === 4) setVideoBroken(true);
   };
 
   const handleProgress = () => {
     if (!videoRef.current) return;
     if (videoRef.current.duration) setDuration(videoRef.current.duration);
+  };
+
+  const handleLoadedMetadata = () => {
+    const video = videoRef.current;
+    if (video && video.videoWidth && video.videoHeight) reportRatio?.(video.videoWidth / video.videoHeight);
   };
 
   const seek = (event: ChangeEvent<HTMLInputElement>) => {
@@ -114,7 +140,18 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
           allow="autoplay; fullscreen; picture-in-picture"
           allowFullScreen
         />
-        <div className="video-vignette" />
+      </div>
+    );
+  }
+
+  if (videoBroken) {
+    return (
+      <div className={`video-frame ${className}`}>
+        <div className="video-unsupported">
+          <img src={project.thumbnail} alt="" />
+          <span>This video format is not supported on this device</span>
+          <a href={project.src} target="_blank" rel="noreferrer">Open video in a new tab</a>
+        </div>
       </div>
     );
   }
@@ -123,19 +160,26 @@ export function VideoPlayer({ project, autoPlay = false, muted = true, showContr
     <div className={`video-frame group ${className}`} onClick={handleSurfaceClick}>
       <video
         ref={videoRef}
-        src={project.src}
         poster={project.thumbnail}
         muted={isMuted}
         autoPlay={autoPlay}
         loop
         playsInline
         preload={preload}
+        onLoadedMetadata={handleLoadedMetadata}
         onTimeUpdate={handleProgress}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
+        onError={handleVideoError}
         className={`absolute inset-0 h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
-      />
-      <div className="video-vignette" />
+      >
+        <source src={project.src} type="video/mp4" onError={handleVideoError} />
+      </video>
+      {playRejected && !isPlaying && (
+        <button type="button" aria-label="Play video" className="video-big-play" onClick={(event) => { event.stopPropagation(); attemptPlay(); }}>
+          <Play size={26} fill="currentColor" />
+        </button>
+      )}
       {showControls && (
         <div className="video-controls absolute inset-x-0 bottom-0 z-10 px-4 pb-4 pt-12">
           <input ref={progressBarRef} aria-label="Video progress" type="range" min="0" max="100" defaultValue="0" onChange={seek} className="video-range mb-3 w-full" />
