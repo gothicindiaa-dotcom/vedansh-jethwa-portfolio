@@ -231,7 +231,7 @@ export const content = {
     },
     {
       id: 'reel-placeholder-2',
-      title: 'Reel 04',
+      title: 'Information video',
       category: 'reels',
       type: 'video',
       source: 'local',
