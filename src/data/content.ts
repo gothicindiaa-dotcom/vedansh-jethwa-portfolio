@@ -107,7 +107,7 @@ export const content = {
     experience: [
       { role: 'Video Editor', company: 'BN Samachar', location: '', period: 'Jun 2026 – Dec 2026', duration: '6 MONTHS', tag: 'CURRENT', detail: '', initials: 'BN' },
       { role: 'Video Editor + Content Creator', company: 'Venzo', location: '', period: 'Nov 2025 – May 2026', duration: '6 MONTHS', detail: 'Reels and shoot content, from idea to final edit.', initials: 'V' },
-      { role: 'Video Editor + Videographer (Internship)', company: 'Ananta Shri', location: '', period: 'Aug 2025 – Dec 2025', duration: '5 MONTHS', tag: 'INTERNSHIP', detail: 'Reels and shoot content with doctors.', initials: 'AS' },
+      { role: 'Video Editor + Videographer', company: 'Ananta Shri', location: '', period: 'Aug 2025 – Dec 2025', duration: '5 MONTHS', tag: 'INTERNSHIP', detail: 'Reels and shoot content with doctors.', initials: 'AS' },
       { role: 'Video Editor', company: 'Freelance', location: '', period: 'Jun 2025 – Sep 2025', duration: '4 MONTHS', tag: 'FREELANCE', detail: 'Trendy Instagram reels as per client needs and current trends.', initials: 'FR' },
       { role: 'Social Media Manager', company: 'Ambrosia Botanical', location: 'Delhi', period: 'May 2025 – Jul 2025', duration: '3 MONTHS', detail: 'Handled 3 social media accounts, reels and shoots.', initials: 'AB' },
       { role: 'YouTube Video Editor', company: 'Adops Network', location: 'Delhi', period: 'Feb 2025 – Apr 2025', duration: '3 MONTHS', detail: "Created YouTube videos for the channel Adops Network .", initials: 'AN' },
