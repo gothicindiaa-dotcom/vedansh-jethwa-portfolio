@@ -134,7 +134,7 @@ export const content = {
   },
   showreel: {
     video: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797344582/IMG_9975.mov',
-    thumbnail: 'https://images.pexels.com/photos/7676480/pexels-photo-7676480.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403790/IMG_9989.jpg',
     title: 'SHOWREEL 2025',
   },
   footer: {
