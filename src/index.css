@@ -837,13 +837,13 @@ img, video { max-width: 100%; }
   .lightbox-content.lightbox-portrait { grid-template-columns: minmax(0, 1fr) !important; }
   .lightbox-content .lightbox-media,
   .lightbox-content.lightbox-portrait .lightbox-media { height: auto; max-height: none; overflow: visible; }
-  .lightbox-content .lightbox-media .video-frame,
+    .lightbox-content .lightbox-media .video-frame,
   .lightbox-content.lightbox-portrait .lightbox-media .video-frame {
     position: relative;
+    width: min(100%, 300px, calc(72dvh * 9 / 16));
     height: auto;
-    max-height: min(62dvh, calc(100vw * 16 / 9));
+    max-height: none;
     aspect-ratio: 9 / 16;
-    width: 100%;
     max-width: 100%;
     margin-inline: auto;
     background: #000 center / cover no-repeat;
