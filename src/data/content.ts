@@ -282,7 +282,7 @@ export const content = {
       alt: 'Placeholder reel thumbnail — creator with a gimbal at a night event',
       client: 'Wash4you',
       orientation: 'portrait',
-      year: '2025',
+      year: '2026',
       description: 'Placeholder reel — replace video and thumbnail with my own.',
     },
   ] satisfies Project[],
