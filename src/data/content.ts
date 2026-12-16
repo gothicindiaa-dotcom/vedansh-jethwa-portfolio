@@ -201,7 +201,7 @@ export const content = {
       description: 'Documentary-style motion graphics video on the history of the Delhi Vidhan Sabha, with archival photos, typewriter text and map animations.',
     },
     {
-      id: 'Podcast with Deepak',
+      id: 'Adops Network',
       title: 'Podcast Intro Video',
       category: 'video',
       type: 'video',
@@ -209,7 +209,7 @@ export const content = {
       src: 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320914/Untitled_design_3.mp4',
       thumbnail: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403790/IMG_9993.jpg',
       alt: 'Behind-the-scenes shoot with lighting and camera setup',
-      client: 'EDIT',
+      client: '',
       orientation: 'landscape',
       year: '2026',
       description: 'Video editing and social-first news content for BN Samachar.',
