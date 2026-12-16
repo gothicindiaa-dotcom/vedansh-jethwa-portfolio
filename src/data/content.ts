@@ -245,7 +245,7 @@ export const content = {
     },
     {
       id: 'reel-placeholder-3',
-      title: 'Reel 05',
+      title: 'Event Coverage',
       category: 'reels',
       type: 'video',
       source: 'local',
