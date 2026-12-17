@@ -71,7 +71,7 @@ export const content = {
     age: '',
     contactSubtitle: 'VIDEO EDITOR / CONTENT CREATOR',
     email: 'Vedanshjethwa03@gmail.com',
-    bio: 'Hi, I am Vedansh. Video editing is not just my job, it is my passion. I have been editing videos for 2 years, and I absolutely love shooting them too. My work starts with a conversation: I first understand what the client needs, then create videos in a trending style that fits their brand and audience.',
+    bio: '',
     about: "I have worked across 20+ categories in video editing. On every project, I talk directly with the client to understand their needs, then create reels and videos that follow current trends. From shoot to final edit, I handle the entire process myself.",
     meNight: '/images/me-night.png',
     workspaceHero: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797493748/Vintage_Chrome_TV_with_Folk_Art_Screen.png',
@@ -82,7 +82,7 @@ export const content = {
   },
   intro: {
     year: '',
-    label: 'Biography',
+    label: 'Video editing is not just my job, it is my passion. I have been editing videos for 2 years, and I absolutely love shooting them too. My work starts with a conversation: I first understand what the client needs, then create videos in a trending style that fits their brand and audience.',
     kicker: 'HELLO, I AM ',
     menu: ['Experience', 'Project', 'Contact'],
     note: 'Press ↑ ↓ to navigate · Enter to select',
