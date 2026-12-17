@@ -82,7 +82,7 @@ export const content = {
   },
   intro: {
     year: '',
-    label: 'I am video editor. It is not just my job, it is my passion. I have been editing videos for 2 years, and I absolutely love shooting them too. My work starts with a conversation: I first understand what the client needs, then create videos in a trending style that fits their brand and audience.',
+    label: 'I a video editor. It is not just my job, it is my passion. I have been editing videos for 2 years, and I absolutely love shooting them too. My work starts with a conversation: I first understand what the client needs, then create videos in a trending style that fits their brand and audience.',
     kicker: 'HELLO, I AM ',
     menu: ['Experience', 'Project', 'Contact'],
     note: 'Press ↑ ↓ to navigate · Enter to select',
