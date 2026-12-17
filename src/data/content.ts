@@ -74,7 +74,7 @@ export const content = {
     bio: 'Hi, I am Vedansh. Video editing is not just my job, it is my passion. I have been editing videos for 2 years, and I absolutely love shooting them too. My work starts with a conversation: I first understand what the client needs, then create videos in a trending style that fits their brand and audience. Every brand and every person has a story worth telling, and I love bringing it to life on screen.',
     about: "I have worked across 20+ categories in video editing, from doctors and politicians to cafe promotions, real estate AI videos, documentary-style motion graphics, podcast intros, news content, office reels and song motion graphics. On every project, I talk directly with the client to understand their needs, then create reels and videos that follow current trends. From shoot to final edit, I handle the entire process myself.",
     meNight: '/images/me-night.png',
-    workspaceHero: 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797491939/593121570eb730c2c19dcb1925f9a579.jpg',
+    workspaceHero: 'https://i.pinimg.com/736x/29/06/0d/29060dcabb7b1f88431e602f06e67c18.jpg',
     contactPhoto: '/images/me-lifestyle.jpg',
     portraitAlt: 'Vedansh Jethwa',
     footer: '© 2025 Vedansh Jethwa',
