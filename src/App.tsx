@@ -1,9 +1,5 @@
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion';
 import {
-  ArrowDown,
-  ArrowUp,
-  Check,
-  ChevronRight,
   ExternalLink,
   GalleryHorizontalEnd,
   Mail,
@@ -13,6 +9,7 @@ import {
 import { FaDiscord, FaInstagram, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
 import { type FormEvent, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SafeImage } from '@/components/SafeImage';
+import { HeroRoom } from '@/components/hero/HeroRoom';
 import { VideoLightbox } from '@/components/VideoLightbox';
 import { VideoPlayer } from '@/components/VideoPlayer';
 import { PhotographyGallery, PhotoCollageCard, ViewAllPhotosCard } from '@/components/PhotographyGallery';
@@ -130,7 +127,7 @@ function App() {
 
       <main className="screen-stage">
         <AnimatePresence mode="wait">
-          {screen === 'intro' && <IntroScreen key="intro" menuIndex={menuIndex} onMenuChange={setMenuIndex} onMenuAction={handleMenuAction} prefersReducedMotion={Boolean(prefersReducedMotion)} />}
+          {screen === 'intro' && <HeroRoom key="intro" menuIndex={menuIndex} onMenuChange={setMenuIndex} onMenuAction={handleMenuAction} />}
           {screen === 'profile' && <ProfileScreen key="profile" prefersReducedMotion={Boolean(prefersReducedMotion)} />}
           {screen === 'project' && <ProjectScreen key="project" onSelect={(item, items) => { setSelectedProject(item); setLightboxItems(items); }} prefersReducedMotion={Boolean(prefersReducedMotion)} />}
           {screen === 'contact' && <ContactScreen key="contact" />}
@@ -147,69 +144,6 @@ function NavIcon({ id }: { id: Screen }) {
   if (id === 'profile') return <UserRound size={16} />;
   if (id === 'project') return <GalleryHorizontalEnd size={16} />;
   return <Mail size={16} />;
-}
-
-interface IntroScreenProps {
-  menuIndex: number;
-  onMenuChange: (index: number) => void;
-  onMenuAction: (index: number) => void;
-  prefersReducedMotion: boolean;
-}
-
-function IntroScreen({ menuIndex, onMenuChange, onMenuAction, prefersReducedMotion }: IntroScreenProps) {
-  return (
-    <motion.section className="intro-screen" {...(prefersReducedMotion ? {} : pageTransition)} aria-label="Portfolio introduction">
-      <div className="intro-layout">
-        <div className="intro-hero-wrap" aria-hidden="true">
-          <div className="intro-hero-glow-crimson" />
-          <div className="intro-hero-glow-blue" />
-          <motion.img
-            src={content.identity.workspaceHero}
-            alt="Vedansh's video editing workspace"
-            className="intro-hero-img"
-            loading="eager"
-            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
-            {...(prefersReducedMotion ? {} : {
-              initial: { y: 24, scale: 0.96 },
-              animate: { y: 0, scale: 1 },
-              transition: { duration: 0.7, ease: 'easeOut' },
-            })}
-          />
-        </div>
-        <div className="intro-copy">
-          <div className="intro-title-row">
-            <div>
-              <p className="section-kicker">{content.intro.kicker}</p>
-              <h1 className="display-title">{content.intro.title}</h1>
-            </div>
-            <div className="title-year">{content.intro.year}</div>
-          </div>
-          <div className="creator-check"><span className="check-box"><Check size={10} /></span><span>{content.intro.label}</span></div>
-          <p className="intro-bio">{content.identity.bio}</p>
-          <div className="menu-list" role="menu" aria-label="Intro menu">
-            {content.intro.menu.map((item, index) => (
-              <button
-                key={item}
-                type="button"
-                role="menuitem"
-                className={`menu-item ${menuIndex === index ? 'selected' : ''}`}
-                onMouseEnter={() => onMenuChange(index)}
-                onClick={() => onMenuAction(index)}
-              >
-                <span className="menu-arrow">{menuIndex === index ? <ChevronRight size={15} /> : <span />}</span>{item}
-              </button>
-            ))}
-          </div>
-          <p className="keyboard-note"><span className="keycap"><ArrowUp size={10} /></span><span className="keycap"><ArrowDown size={10} /></span> {content.intro.note}</p>
-        </div>
-        <div className="intro-vertical-rail" hidden aria-hidden="true">
-          <span>{content.intro.archiveLabel}</span>
-          <span>{content.intro.scrollHint}</span>
-        </div>
-      </div>
-      <div className="intro-footer"><span>{content.identity.footer}</span><span className="line" /><span>{content.identity.role}</span></div>
-    </motion.section>
-  );
 }
 
 function ProfileScreen({ prefersReducedMotion }: { prefersReducedMotion: boolean }) {
