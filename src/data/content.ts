@@ -72,7 +72,7 @@ export const content = {
     contactSubtitle: 'VIDEO EDITOR / CONTENT CREATOR',
     email: 'Vedanshjethwa03@gmail.com',
     bio: 'Hi, I am Vedansh. Video editing is not just my job, it is my passion. I have been editing videos for 2 years, and I absolutely love shooting them too. My work starts with a conversation: I first understand what the client needs, then create videos in a trending style that fits their brand and audience.',
-    about: "I have worked across 20+ categories in video editing, from doctors and politicians to cafe promotions, real estate AI videos, documentary-style motion graphics, podcast intros, news content, office reels and song motion graphics. On every project, I talk directly with the client to understand their needs, then create reels and videos that follow current trends. From shoot to final edit, I handle the entire process myself.",
+    about: "I have worked across 20+ categories in video editing. On every project, I talk directly with the client to understand their needs, then create reels and videos that follow current trends. From shoot to final edit, I handle the entire process myself.",
     meNight: '/images/me-night.png',
     workspaceHero: 'https://vedansh.bolt.host/images/workspace-hero-v2.png',
     contactPhoto: '/images/me-lifestyle.jpg',
