@@ -78,7 +78,7 @@ export const content = {
     contactPhoto: '/images/me-lifestyle.jpg',
     portraitAlt: 'Vedansh Jethwa',
     footer: '© 2025 Vedansh Jethwa',
-    topbarLabel: 'VISUAL STORYTELLER · JETHWA',
+    topbarLabel: 'VISUAL STORYTELLER ',
   },
   intro: {
     year: '',
