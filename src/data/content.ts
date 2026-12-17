@@ -124,7 +124,7 @@ export const content = {
   project: {
     eyebrow: 'Selected work / 2025',
     title: 'PROJECT',
-    showreelFirstLine: 'PERSONAL INTRO ',
+    showreelFirstLine: 'PERSONAL INTRO- ',
     showreelSecondLine: ' DUCTION VIDEO',
     showreelLabel: 'Overall video',
     showreelTime: '00:20 — 00:25',
