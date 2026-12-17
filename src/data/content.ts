@@ -293,7 +293,7 @@ export const content = {
     { platform: 'whatsapp', name: 'WhatsApp', handle: 'Chat on WhatsApp', url: 'https://wa.me/message/BUTFJRRCJNF6N1' },
   ] satisfies SocialProfile[],
   contact: {
-    eyebrow: 'DM FOR EDITING ',
+    eyebrow: '',
     title: 'CONTACT ME',
     message: "Have a story in mind? Let's make your next reel stand out.",
     footerNote: 'Vedanshjethwa03@gmail.com',
